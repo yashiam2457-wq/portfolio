@@ -48,6 +48,27 @@ export const Footer: React.FC = () => {
 
           <div style={{ display: 'flex', gap: '18px' }}>
             <a 
+              href={personalProfile.links.resume} 
+              download="Yash_Gupta_Resume.pdf"
+              target="_blank" 
+              rel="noopener noreferrer" 
+              style={{ color: 'var(--mut)', textDecoration: 'none' }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--ac)')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--mut)')}
+            >
+              Resume (PDF)
+            </a>
+            <a 
+              href={personalProfile.links.gmail} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              style={{ color: 'var(--mut)', textDecoration: 'none' }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--ac)')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--mut)')}
+            >
+              Email (Gmail)
+            </a>
+            <a 
               href={personalProfile.links.github} 
               target="_blank" 
               rel="noopener noreferrer" 

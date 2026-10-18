@@ -1,17 +1,38 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, ArrowUpRight, Send, Check } from 'lucide-react';
+import { Mail, MapPin, ArrowUpRight, Send, Check, Copy, FileDown, ExternalLink } from 'lucide-react';
 import { personalProfile } from '../data/profile';
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [sent, setSent] = useState<boolean>(false);
+  const [copied, setCopied] = useState<boolean>(false);
+
+  const getGmailUrl = (customSubject?: string, customBody?: string) => {
+    const subject = encodeURIComponent(customSubject || 'Engineering Inquiry - Yash Gupta Portfolio');
+    const body = encodeURIComponent(customBody || `Hi Yash,\n\nI came across your portfolio and wanted to get in touch.`);
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalProfile.email)}&su=${subject}&body=${body}`;
+  };
+
+  const copyEmailToClipboard = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    navigator.clipboard.writeText(personalProfile.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSent(true);
-    const mailtoUrl = `mailto:${personalProfile.email}?subject=${encodeURIComponent(formData.subject || 'Engineering Inquiry')}&body=${encodeURIComponent(`From: ${formData.name} (${formData.email})\n\n${formData.message}`)}`;
-    window.location.href = mailtoUrl;
-    setTimeout(() => setSent(false), 4000);
+
+    const subjectText = formData.subject.trim() || 'Engineering Inquiry - Yash Gupta Portfolio';
+    const bodyText = `Hi Yash,\n\n${formData.message}\n\n---\nSender: ${formData.name}\nEmail: ${formData.email}`;
+
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalProfile.email)}&su=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+    
+    // Open Gmail compose in a new tab without opening desktop app
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    setTimeout(() => setSent(false), 5000);
   };
 
   return (
@@ -43,20 +64,69 @@ export const ContactSection: React.FC = () => {
               </h3>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '28px' }}>
-                <a 
-                  href={`mailto:${personalProfile.email}`} 
-                  style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--fg)', textDecoration: 'none' }}
+                {/* Email Item with Direct Gmail Link & Copy Button */}
+                <div 
+                  style={{ 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    justifyContent: 'space-between',
+                    gap: '12px', 
+                    padding: '10px 12px',
+                    borderRadius: '8px',
+                    background: 'rgba(255, 255, 255, 0.02)',
+                    border: '1px solid var(--hair)'
+                  }}
                 >
-                  <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: 'rgba(37, 99, 235, 0.08)', border: '1px solid rgba(37, 99, 235, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Mail size={16} color="var(--ac)" />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '11px', color: 'var(--dim)', textTransform: 'uppercase' }}>Email</div>
-                    <div style={{ fontSize: '15px', fontWeight: 600 }}>{personalProfile.email}</div>
-                  </div>
-                </a>
+                  <a 
+                    href={getGmailUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--fg)', textDecoration: 'none', flex: 1 }}
+                    title="Compose email to Yash in Gmail"
+                  >
+                    <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: 'rgba(37, 99, 235, 0.08)', border: '1px solid rgba(37, 99, 235, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <Mail size={16} color="var(--ac)" />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: '11px', color: 'var(--dim)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <span>Email (Gmail Web)</span>
+                        <ExternalLink size={10} color="var(--ac)" />
+                      </div>
+                      <div style={{ fontSize: '14.5px', fontWeight: 600, wordBreak: 'break-all' }}>{personalProfile.email}</div>
+                    </div>
+                  </a>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <button
+                    type="button"
+                    onClick={copyEmailToClipboard}
+                    className="pill-dim"
+                    style={{ 
+                      minHeight: '30px', 
+                      padding: '4px 10px', 
+                      fontSize: '11px', 
+                      display: 'flex', 
+                      alignItems: 'center', 
+                      gap: '5px',
+                      cursor: 'pointer'
+                    }}
+                    title="Copy email address"
+                  >
+                    {copied ? (
+                      <>
+                        <Check size={12} color="#10b981" />
+                        <span style={{ color: '#10b981' }}>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={12} />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* Location Item */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '6px 12px' }}>
                   <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: 'rgba(37, 99, 235, 0.08)', border: '1px solid rgba(37, 99, 235, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <MapPin size={16} color="var(--ac)" />
                   </div>
@@ -64,6 +134,42 @@ export const ContactSection: React.FC = () => {
                     <div style={{ fontSize: '11px', color: 'var(--dim)', textTransform: 'uppercase' }}>Location</div>
                     <div style={{ fontSize: '15px', fontWeight: 600 }}>{personalProfile.location}</div>
                   </div>
+                </div>
+
+                {/* Resume Download Direct Card */}
+                <div 
+                  style={{ 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    justifyContent: 'space-between',
+                    gap: '12px', 
+                    padding: '12px 14px',
+                    borderRadius: '8px',
+                    background: 'linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(37, 99, 235, 0.02))',
+                    border: '1px solid rgba(37, 99, 235, 0.3)'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: 'rgba(37, 99, 235, 0.15)', border: '1px solid rgba(37, 99, 235, 0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <FileDown size={16} color="var(--ac)" />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: '11px', color: 'var(--dim)', textTransform: 'uppercase' }}>Curriculum Vitae</div>
+                      <div style={{ fontSize: '14.5px', fontWeight: 600 }}>Yash_Gupta_Resume.pdf</div>
+                    </div>
+                  </div>
+
+                  <a
+                    href={personalProfile.links.resume}
+                    download="Yash_Gupta_Resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pill-ac"
+                    style={{ minHeight: '32px', padding: '6px 12px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                  >
+                    <span>Download</span>
+                    <FileDown size={13} />
+                  </a>
                 </div>
               </div>
 
@@ -229,23 +335,28 @@ export const ContactSection: React.FC = () => {
                 />
               </div>
 
-              <button
-                type="submit"
-                className="pill-ac"
-                style={{ alignSelf: 'flex-start', marginTop: '6px' }}
-              >
-                {sent ? (
-                  <>
-                    <Check size={14} />
-                    <span>Dispatched to Client</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Send Message</span>
-                    <Send size={13} />
-                  </>
-                )}
-              </button>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '6px' }}>
+                <button
+                  type="submit"
+                  className="pill-ac"
+                  style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}
+                >
+                  {sent ? (
+                    <>
+                      <Check size={14} color="#10b981" />
+                      <span>Opening in Gmail Compose...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Open in Gmail to Send</span>
+                      <Send size={13} />
+                    </>
+                  )}
+                </button>
+                <div style={{ fontSize: '12px', color: 'var(--dim)', lineHeight: 1.4 }}>
+                  Directly opens Gmail in your browser with your message pre-filled — no desktop email app configuration needed.
+                </div>
+              </div>
             </form>
           </div>
 

@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, FileDown } from 'lucide-react';
+import { personalProfile } from '../data/profile';
 
 interface HeroProps {
   onSelectProject?: (projectId: string) => void;
@@ -38,6 +39,18 @@ export const Hero: React.FC<HeroProps> = () => {
           <a href="#projects" className="pill-ac">
             <span>Explore The Work</span>
             <ArrowDown size={14} />
+          </a>
+
+          <a 
+            href={personalProfile.links.resume} 
+            download="Yash_Gupta_Resume.pdf"
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="pill-dim"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', borderColor: 'rgba(37, 99, 235, 0.4)' }}
+          >
+            <FileDown size={14} color="var(--ac)" />
+            <span>Download Resume (PDF)</span>
           </a>
 
           <a 

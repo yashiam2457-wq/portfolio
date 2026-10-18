@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, FileDown } from 'lucide-react';
 import { personalProfile } from '../data/profile';
 
 export const Navbar: React.FC = () => {
@@ -83,7 +83,20 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Right CTA */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <a
+            href={personalProfile.links.resume}
+            download="Yash_Gupta_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pill-dim"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            title="Download Resume (PDF)"
+          >
+            <FileDown size={14} color="var(--ac)" />
+            <span>Resume</span>
+          </a>
+
           <a
             href={personalProfile.links.github}
             target="_blank"
@@ -142,6 +155,26 @@ export const Navbar: React.FC = () => {
               {link.label}
             </a>
           ))}
+          <a
+            href={personalProfile.links.resume}
+            download="Yash_Gupta_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileMenuOpen(false)}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              fontFamily: 'var(--font-display)',
+              fontSize: '18px',
+              fontWeight: 600,
+              color: 'var(--ac)',
+              textDecoration: 'none'
+            }}
+          >
+            <FileDown size={18} />
+            <span>Download Resume (PDF)</span>
+          </a>
         </div>
       )}
 

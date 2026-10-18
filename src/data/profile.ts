@@ -115,6 +115,7 @@ export const personalProfile = {
     github: "https://github.com/yashiam2457-wq",
     linkedin: "https://linkedin.com/in/yash-gupta-b9b632339",
     email: "mailto:yashgupta.9413work@gmail.com",
+    gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=yashgupta.9413work@gmail.com",
     resume: `${import.meta.env.BASE_URL}Yash_Gupta_Resume.pdf`
   }
 };
