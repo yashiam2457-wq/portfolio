@@ -14,7 +14,7 @@ export const EngineeringProfile: React.FC = () => {
         </div>
 
         <h2 className="h-editorial-md">
-          Technical Focus &amp; Academic Credentials
+          Technical Focus &amp; Education
         </h2>
 
         <p className="sub-editorial">
@@ -80,7 +80,7 @@ export const EngineeringProfile: React.FC = () => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
               <Award size={18} color="var(--ac)" />
               <h3 className="h-editorial-sm" style={{ fontSize: '19px' }}>
-                Verified Honors &amp; Leadership
+                Honors &amp; Leadership
               </h3>
             </div>
 

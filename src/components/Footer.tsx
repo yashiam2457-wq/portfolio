@@ -47,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
         {/* Bottom Credits */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', fontSize: '12.5px', color: 'var(--dim)' }}>
           <div>
-            © {new Date().getFullYear()} Yash Gupta. Built with genuine codebases, hardware telemetry, and zero artificial placeholders.
+            © {new Date().getFullYear()} Yash Gupta.
           </div>
 
           <div style={{ display: 'flex', gap: '18px', alignItems: 'center' }}>
@@ -58,7 +58,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
               onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--ac)')}
               onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--mut)')}
             >
-              Resume (Preview &amp; PDF)
+              Resume
             </button>
             <a 
               href={personalProfile.links.gmail} 
@@ -68,7 +68,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
               onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--ac)')}
               onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--mut)')}
             >
-              Email (Gmail)
+              Email
             </a>
             <a 
               href={personalProfile.links.github} 

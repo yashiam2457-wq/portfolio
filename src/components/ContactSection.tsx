@@ -46,7 +46,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
         {/* Section Header */}
         <div className="kick">
           <i></i>
-          <span>Get in Touch · Direct Communication</span>
+          <span>Get in Touch</span>
         </div>
 
         <h2 className="h-editorial-md">
@@ -158,7 +158,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                       <FileDown size={16} color="var(--ac)" />
                     </div>
                     <div>
-                      <div style={{ fontSize: '11px', color: 'var(--dim)', textTransform: 'uppercase' }}>Curriculum Vitae</div>
+                      <div style={{ fontSize: '11px', color: 'var(--dim)', textTransform: 'uppercase' }}>Resume</div>
                       <div style={{ fontSize: '14.5px', fontWeight: 600 }}>Yash_Gupta_Resume.pdf</div>
                     </div>
                   </div>
@@ -169,7 +169,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                     className="pill-ac"
                     style={{ minHeight: '32px', padding: '6px 12px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}
                   >
-                    <span>Preview &amp; Download</span>
+                    <span>View Resume</span>
                     <Eye size={13} />
                   </button>
                 </div>
@@ -346,17 +346,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                   {sent ? (
                     <>
                       <Check size={14} color="#10b981" />
-                      <span>Opening in Gmail Compose...</span>
+                      <span>Opening Gmail...</span>
                     </>
                   ) : (
                     <>
-                      <span>Open in Gmail to Send</span>
+                      <span>Send via Gmail</span>
                       <Send size={13} />
                     </>
                   )}
                 </button>
                 <div style={{ fontSize: '12px', color: 'var(--dim)', lineHeight: 1.4 }}>
-                  Directly opens Gmail in your browser with your message pre-filled — no desktop email app configuration needed.
+                  Opens Gmail in your browser with your message pre-filled.
                 </div>
               </div>
             </form>

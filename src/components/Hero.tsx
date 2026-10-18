@@ -48,7 +48,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', borderColor: 'rgba(37, 99, 235, 0.4)', cursor: 'pointer' }}
           >
             <Eye size={14} color="var(--ac)" />
-            <span>Preview Resume (PDF)</span>
+            <span>Resume</span>
           </button>
 
           <a 

@@ -179,7 +179,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             }}
           >
             <Eye size={18} />
-            <span>Preview &amp; Download Resume</span>
+            <span>Resume</span>
           </button>
         </div>
       )}

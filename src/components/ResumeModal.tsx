@@ -104,7 +104,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '17px', fontWeight: 700, color: 'var(--fg)', margin: 0 }}>
-                  Yash Gupta — Curriculum Vitae
+                  Yash Gupta — Resume
                 </h3>
                 <span 
                   style={{
@@ -121,7 +121,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 </span>
               </div>
               <div style={{ fontSize: '12.5px', color: 'var(--dim)', marginTop: '2px' }}>
-                Systems &amp; AI Architect · Verified Academic &amp; Engineering Credentials
+                Systems &amp; AI Software Architect
               </div>
             </div>
           </div>
@@ -243,7 +243,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981' }}></span>
-            <span>Document verified: Yash_Gupta_Resume.pdf (A4 Formatted)</span>
+            <span>Yash_Gupta_Resume.pdf</span>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
