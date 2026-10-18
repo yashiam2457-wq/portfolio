@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, ArrowUpRight, Send, Check, Copy, FileDown, ExternalLink } from 'lucide-react';
+import { Mail, MapPin, ArrowUpRight, Send, Check, Copy, FileDown, ExternalLink, Eye } from 'lucide-react';
 import { personalProfile } from '../data/profile';
 
-export const ContactSection: React.FC = () => {
+interface ContactSectionProps {
+  onOpenResume?: () => void;
+}
+
+export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [sent, setSent] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
@@ -159,17 +163,15 @@ export const ContactSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <a
-                    href={personalProfile.links.resume}
-                    download="Yash_Gupta_Resume.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    onClick={onOpenResume}
                     className="pill-ac"
-                    style={{ minHeight: '32px', padding: '6px 12px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                    style={{ minHeight: '32px', padding: '6px 12px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}
                   >
-                    <span>Download</span>
-                    <FileDown size={13} />
-                  </a>
+                    <span>Preview &amp; Download</span>
+                    <Eye size={13} />
+                  </button>
                 </div>
               </div>
 

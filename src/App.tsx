@@ -6,6 +6,7 @@ import { EngineeringProfile } from './components/EngineeringProfile';
 import { TechnicalExperienceSection } from './components/TechnicalExperienceSection';
 import { FeaturedProjects } from './components/FeaturedProjects';
 import { ProjectModal } from './components/ProjectModal';
+import { ResumeModal } from './components/ResumeModal';
 import { MilestonesTimeline } from './components/MilestonesTimeline';
 import { SkillsMatrix } from './components/SkillsMatrix';
 import { ResearchDecisions } from './components/ResearchDecisions';
@@ -15,6 +16,7 @@ import { projectsData } from './data/projects';
 
 export const App: React.FC = () => {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const [resumeModalOpen, setResumeModalOpen] = useState<boolean>(false);
 
   const selectedProject = projectsData.find((p) => p.id === selectedProjectId) || null;
 
@@ -24,18 +26,21 @@ export const App: React.FC = () => {
       <HudAtmosphere />
 
       {/* Navigation */}
-      <Navbar />
+      <Navbar onOpenResume={() => setResumeModalOpen(true)} />
 
       {/* Main Content Sections */}
       <main style={{ flex: 1 }}>
-        <Hero onSelectProject={(id) => setSelectedProjectId(id)} />
+        <Hero 
+          onSelectProject={(id) => setSelectedProjectId(id)} 
+          onOpenResume={() => setResumeModalOpen(true)} 
+        />
         <EngineeringProfile />
         <TechnicalExperienceSection />
         <FeaturedProjects onSelectProject={(id) => setSelectedProjectId(id)} />
         <MilestonesTimeline />
         <SkillsMatrix />
         <ResearchDecisions />
-        <ContactSection />
+        <ContactSection onOpenResume={() => setResumeModalOpen(true)} />
       </main>
 
       {/* Project Deep Dive Modal */}
@@ -44,8 +49,14 @@ export const App: React.FC = () => {
         onClose={() => setSelectedProjectId(null)} 
       />
 
+      {/* Resume PDF Preview Modal */}
+      <ResumeModal 
+        isOpen={resumeModalOpen} 
+        onClose={() => setResumeModalOpen(false)} 
+      />
+
       {/* Footer */}
-      <Footer />
+      <Footer onOpenResume={() => setResumeModalOpen(true)} />
     </div>
   );
 };

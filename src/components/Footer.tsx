@@ -2,7 +2,11 @@ import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import { personalProfile } from '../data/profile';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenResume?: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -46,18 +50,16 @@ export const Footer: React.FC = () => {
             © {new Date().getFullYear()} Yash Gupta. Built with genuine codebases, hardware telemetry, and zero artificial placeholders.
           </div>
 
-          <div style={{ display: 'flex', gap: '18px' }}>
-            <a 
-              href={personalProfile.links.resume} 
-              download="Yash_Gupta_Resume.pdf"
-              target="_blank" 
-              rel="noopener noreferrer" 
-              style={{ color: 'var(--mut)', textDecoration: 'none' }}
+          <div style={{ display: 'flex', gap: '18px', alignItems: 'center' }}>
+            <button 
+              type="button"
+              onClick={onOpenResume}
+              style={{ background: 'none', border: 'none', padding: 0, color: 'var(--mut)', cursor: 'pointer', fontSize: '12.5px', fontFamily: 'inherit' }}
               onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--ac)')}
               onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--mut)')}
             >
-              Resume (PDF)
-            </a>
+              Resume (Preview &amp; PDF)
+            </button>
             <a 
               href={personalProfile.links.gmail} 
               target="_blank" 

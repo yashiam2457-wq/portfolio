@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, FileDown } from 'lucide-react';
+import { Menu, X, ArrowUpRight, FileText, Eye } from 'lucide-react';
 import { personalProfile } from '../data/profile';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onOpenResume?: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [scrolled, setScrolled] = useState<boolean>(false);
 
@@ -84,18 +88,16 @@ export const Navbar: React.FC = () => {
 
         {/* Right CTA */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <a
-            href={personalProfile.links.resume}
-            download="Yash_Gupta_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={onOpenResume}
             className="pill-dim"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-            title="Download Resume (PDF)"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}
+            title="Preview & Download Resume"
           >
-            <FileDown size={14} color="var(--ac)" />
+            <FileText size={14} color="var(--ac)" />
             <span>Resume</span>
-          </a>
+          </button>
 
           <a
             href={personalProfile.links.github}
@@ -155,26 +157,30 @@ export const Navbar: React.FC = () => {
               {link.label}
             </a>
           ))}
-          <a
-            href={personalProfile.links.resume}
-            download="Yash_Gupta_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileMenuOpen(false)}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenResume?.();
+            }}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
+              background: 'none',
+              border: 'none',
               fontFamily: 'var(--font-display)',
               fontSize: '18px',
               fontWeight: 600,
               color: 'var(--ac)',
-              textDecoration: 'none'
+              cursor: 'pointer',
+              padding: 0,
+              textAlign: 'left'
             }}
           >
-            <FileDown size={18} />
-            <span>Download Resume (PDF)</span>
-          </a>
+            <Eye size={18} />
+            <span>Preview &amp; Download Resume</span>
+          </button>
         </div>
       )}
 

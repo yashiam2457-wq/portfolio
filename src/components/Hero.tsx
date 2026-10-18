@@ -1,12 +1,12 @@
 import React from 'react';
-import { ArrowDown, ArrowUpRight, FileDown } from 'lucide-react';
-import { personalProfile } from '../data/profile';
+import { ArrowDown, ArrowUpRight, Eye } from 'lucide-react';
 
 interface HeroProps {
   onSelectProject?: (projectId: string) => void;
+  onOpenResume?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = () => {
+export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   return (
     <section 
       style={{ 
@@ -41,17 +41,15 @@ export const Hero: React.FC<HeroProps> = () => {
             <ArrowDown size={14} />
           </a>
 
-          <a 
-            href={personalProfile.links.resume} 
-            download="Yash_Gupta_Resume.pdf"
-            target="_blank" 
-            rel="noopener noreferrer" 
+          <button 
+            type="button"
+            onClick={onOpenResume}
             className="pill-dim"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', borderColor: 'rgba(37, 99, 235, 0.4)' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', borderColor: 'rgba(37, 99, 235, 0.4)', cursor: 'pointer' }}
           >
-            <FileDown size={14} color="var(--ac)" />
-            <span>Download Resume (PDF)</span>
-          </a>
+            <Eye size={14} color="var(--ac)" />
+            <span>Preview Resume (PDF)</span>
+          </button>
 
           <a 
             href="https://pradite.com" 
