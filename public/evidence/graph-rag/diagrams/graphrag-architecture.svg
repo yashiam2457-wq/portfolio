@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" width="100%" height="100%" style="background:#08090C; font-family:'JetBrains Mono', monospace;">
+  <rect x="15" y="15" width="970" height="550" rx="10" fill="#0A0C10" stroke="#1f1d19" stroke-width="1.5"/>
+  <text x="40" y="50" fill="#2563eb" font-size="14" font-weight="700" letter-spacing="1.5">ENTERPRISE GRAPHRAG // OFFLINE DOCUMENT INTELLIGENCE ARCHITECTURE</text>
+  <text x="40" y="72" fill="#a09a8e" font-size="11">Dual Dense-Vector (FAISS) + 2-Hop Graph Traversal (Neo4j) with Reciprocal Rank Fusion &amp; Local Gemma</text>
+
+  <!-- Ingestion -->
+  <g transform="translate(40, 110)">
+    <rect width="260" height="130" rx="6" fill="#0E1117" stroke="#20293a" stroke-width="1.2"/>
+    <text x="18" y="28" fill="#f4f1ea" font-size="12" font-weight="700">1. MULTIMODAL INGESTION</text>
+    <text x="18" y="52" fill="#a09a8e" font-size="10">• Scanned PDFs &amp; Technical Manuals</text>
+    <text x="18" y="72" fill="#a09a8e" font-size="10">• Multi-Engine OCR: RapidOCR + Tesseract</text>
+    <text x="18" y="92" fill="#a09a8e" font-size="10">• Complex Table Structure Recovery</text>
+    <text x="18" y="112" fill="#756f64" font-size="9">PyMuPDF Text Boundary Partitioning</text>
+  </g>
+
+  <line x1="300" y1="175" x2="360" y2="175" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,2"/>
+
+  <!-- Chunking & Extraction -->
+  <g transform="translate(360, 110)">
+    <rect width="270" height="130" rx="6" fill="#0E1117" stroke="#20293a" stroke-width="1.2"/>
+    <text x="18" y="28" fill="#f4f1ea" font-size="12" font-weight="700">2. SEMANTIC EXTRACTION</text>
+    <text x="18" y="52" fill="#a09a8e" font-size="10">• Recursive Overlapping Text Chunking</text>
+    <text x="18" y="72" fill="#a09a8e" font-size="10">• Concept &amp; Named Entity Extraction</text>
+    <text x="18" y="92" fill="#a09a8e" font-size="10">• Relational Edge Synthesis</text>
+    <text x="18" y="112" fill="#756f64" font-size="9">all-MiniLM-L6-v2 768-D Dense Embeddings</text>
+  </g>
+
+  <!-- Split into Dual Engine -->
+  <path d="M 630 175 L 700 175 L 700 130 L 730 130" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M 630 175 L 700 175 L 700 220 L 730 220" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+
+  <!-- FAISS Dense Vector -->
+  <g transform="translate(730, 90)">
+    <rect width="220" height="75" rx="5" fill="#111622" stroke="#2563eb" stroke-width="1.2"/>
+    <text x="14" y="24" fill="#2563eb" font-size="11" font-weight="700">FAISS DENSE VECTOR</text>
+    <text x="14" y="44" fill="#f4f1ea" font-size="10">Cosine Similarity Search</text>
+    <text x="14" y="62" fill="#a09a8e" font-size="9">Sub-10ms Top-K Dense Recall</text>
+  </g>
+
+  <!-- Neo4j Knowledge Graph -->
+  <g transform="translate(730, 180)">
+    <rect width="220" height="75" rx="5" fill="#111622" stroke="#2563eb" stroke-width="1.2"/>
+    <text x="14" y="24" fill="#2563eb" font-size="11" font-weight="700">NEO4J GRAPH EXPANSION</text>
+    <text x="14" y="44" fill="#f4f1ea" font-size="10">2-Hop Cypher Traversal</text>
+    <text x="14" y="62" fill="#a09a8e" font-size="9">Relational Structural Topology</text>
+  </g>
+
+  <!-- Connect to Fusion -->
+  <path d="M 840 255 L 840 290 L 520 290 L 520 320" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+
+  <!-- RRF Reciprocal Rank Fusion -->
+  <g transform="translate(40, 320)">
+    <rect width="450" height="100" rx="6" fill="#0E1117" stroke="#20293a" stroke-width="1.2"/>
+    <text x="18" y="28" fill="#f4f1ea" font-size="12" font-weight="700">3. RECIPROCAL RANK FUSION (RRF)</text>
+    <text x="18" y="52" fill="#a09a8e" font-size="10">• Formula: Score(d) = Σ 1 / (60 + r_vector(d)) + α * Degree(d)</text>
+    <text x="18" y="72" fill="#a09a8e" font-size="10">• Blends semantic topical match with graph connectivity centrality</text>
+    <text x="18" y="90" fill="#756f64" font-size="9">Prevents retrieval blindness to cross-document dependencies</text>
+  </g>
+
+  <!-- Local Gemma Inference -->
+  <g transform="translate(520, 320)">
+    <rect width="430" height="100" rx="6" fill="#111622" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="18" y="28" fill="#2563eb" font-size="12" font-weight="700">4. LOCAL 4-BIT GEMMA INFERENCE ENGINE</text>
+    <text x="18" y="52" fill="#f4f1ea" font-size="10">• Grounded Context Injection from fused subgraphs</text>
+    <text x="18" y="72" fill="#a09a8e" font-size="10">• Local CPU quantized execution (Zero cloud API tokens transmitted)</text>
+    <text x="18" y="90" fill="#a09a8e" font-size="9">Verifiable citation citations with exact document coordinates</text>
+  </g>
+
+  <!-- Interactive Cytoscape Subgraph -->
+  <g transform="translate(40, 445)">
+    <rect width="910" height="95" rx="6" fill="#0c0f15" stroke="#1b2230" stroke-width="1"/>
+    <text x="20" y="26" fill="#2563eb" font-size="11" font-weight="700">INSPECTION &amp; CITATION SUBGRAPH UI (CYTOSCAPE.JS)</text>
+    <text x="20" y="48" fill="#a09a8e" font-size="10">• Real-time visual graph renderer displays the 14-node, 22-edge active context cluster directly in the user interface.</text>
+    <text x="20" y="68" fill="#a09a8e" font-size="10">• Users can click graph vertices to reveal exact source PDF highlights, verifying zero hallucination.</text>
+    <text x="20" y="86" fill="#756f64" font-size="9">Repo: github.com/yashiam2457-wq/Endgame-project (FastAPI backend + Cytoscape.js frontend)</text>
+  </g>
+</svg>

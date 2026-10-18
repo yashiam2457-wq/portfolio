@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="100%" height="100%" style="background:#08090C; font-family:'JetBrains Mono', monospace;">
+  <defs>
+    <linearGradient id="grad-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#2563eb" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Border & Title -->
+  <rect x="15" y="15" width="1070" height="730" rx="10" fill="#0A0C10" stroke="#1f1d19" stroke-width="1.5"/>
+  
+  <text x="40" y="52" fill="#2563eb" font-size="14" font-weight="700" letter-spacing="1.5">V.A.N.I. OS // VERIFIED ARCHITECTURAL SPECIFICATION</text>
+  <text x="40" y="74" fill="#a09a8e" font-size="11">Bare-Metal x86_64 UEFI Architecture, 30-Subsystem Kernel Hierarchy &amp; In-Kernel Telemetry</text>
+  <rect x="880" y="38" width="175" height="26" rx="13" fill="#10141d" stroke="#2563eb" stroke-width="1"/>
+  <text x="967" y="55" fill="#2563eb" font-size="10" font-weight="600" text-anchor="middle">VERIFIED RC-1 // AMD64</text>
+
+  <!-- LAYER 6: USESPACE & DESKTOP (Top) -->
+  <g transform="translate(40, 100)">
+    <rect width="1020" height="88" rx="6" fill="#0E1117" stroke="#1b2230" stroke-width="1.2"/>
+    <rect x="0" y="0" width="8" height="88" rx="4" fill="#2563eb"/>
+    <text x="24" y="24" fill="#f4f1ea" font-size="12" font-weight="700">LAYER 6: USESPACE APPLICATIONS &amp; GUI SHELL</text>
+    <text x="420" y="24" fill="#756f64" font-size="10">Event-Driven Compositor (Dirty-Rect Blits, ~482ms Boot Ready)</text>
+    
+    <!-- Boxes -->
+    <rect x="24" y="36" width="180" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="114" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">Desktop Compositor</text>
+    <text x="114" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">Dirty-Region Blits (0.62ms)</text>
+
+    <rect x="220" y="36" width="180" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="310" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">Window Manager</text>
+    <text x="310" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">Z-Order, Input Routing</text>
+
+    <rect x="416" y="36" width="180" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="506" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">Terminal &amp; VFS Shell</text>
+    <text x="506" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">ANSI Escape &amp; Clipboard</text>
+
+    <rect x="612" y="36" width="180" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="702" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">System Monitor</text>
+    <text x="702" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">PMM/VMM &amp; TCB Telemetry</text>
+
+    <rect x="808" y="36" width="190" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="903" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">Settings &amp; Power Policy</text>
+    <text x="903" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">ACPI S5 / C1 Profiles</text>
+  </g>
+
+  <!-- LAYER 5: STORAGE & VFS -->
+  <g transform="translate(40, 204)">
+    <rect width="1020" height="88" rx="6" fill="#0E1117" stroke="#1b2230" stroke-width="1.2"/>
+    <rect x="0" y="0" width="8" height="88" rx="4" fill="#1d4ed8"/>
+    <text x="24" y="24" fill="#f4f1ea" font-size="12" font-weight="700">LAYER 5: VIRTUAL FILESYSTEM &amp; STORAGE CONTROLLERS</text>
+    <text x="460" y="24" fill="#756f64" font-size="10">Unified BlockDevice API, GPT Partition Resolution, Safe Read/Write</text>
+    
+    <rect x="24" y="36" width="230" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="139" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">VFS Abstract Inodes</text>
+    <text x="139" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">Bounded 32-Entry LRU Dentry</text>
+
+    <rect x="270" y="36" width="230" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="385" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">FAT32 &amp; RAMFS Drivers</text>
+    <text x="385" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">Root FS Cluster Traversals</text>
+
+    <rect x="516" y="36" width="230" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="631" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">NVMe Controller Driver</text>
+    <text x="631" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">PCIe Admin/IO Queue Pairs</text>
+
+    <rect x="762" y="36" width="236" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="880" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">AHCI SATA &amp; GPT Parser</text>
+    <text x="880" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">PRDT DMA &amp; LBA48 Ext</text>
+  </g>
+
+  <!-- LAYER 4: SCHEDULER, TASKS & PROCESSES -->
+  <g transform="translate(40, 308)">
+    <rect width="1020" height="88" rx="6" fill="#0E1117" stroke="#1b2230" stroke-width="1.2"/>
+    <rect x="0" y="0" width="8" height="88" rx="4" fill="#1e40af"/>
+    <text x="24" y="24" fill="#f4f1ea" font-size="12" font-weight="700">LAYER 4: KERNEL SCHEDULER, MULTITASKING &amp; POWER</text>
+    <text x="470" y="24" fill="#756f64" font-size="10">Preemptive Context Switches, Task Control Blocks, ACPI C1 Idle</text>
+    
+    <rect x="24" y="36" width="230" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="139" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">Task Control Blocks (TCBs)</text>
+    <text x="139" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">Assembly Context Trampolines</text>
+
+    <rect x="270" y="36" width="230" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="385" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">PIT Preemptive Scheduler</text>
+    <text x="385" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">1000 Hz Monotonic Timer Ticks</text>
+
+    <rect x="516" y="36" width="230" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="631" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">RDTSC Central Profiler</text>
+    <text x="631" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">128-Entry Cycle Benchmarking</text>
+
+    <rect x="762" y="36" width="236" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="880" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">Platform Power &amp; SMP</text>
+    <text x="880" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">ACPI C1 HLT &amp; S5 Shutdown</text>
+  </g>
+
+  <!-- LAYER 3: MEMORY SUBSYSTEMS -->
+  <g transform="translate(40, 412)">
+    <rect width="1020" height="88" rx="6" fill="#0E1117" stroke="#1b2230" stroke-width="1.2"/>
+    <rect x="0" y="0" width="8" height="88" rx="4" fill="#1e3a8a"/>
+    <text x="24" y="24" fill="#f4f1ea" font-size="12" font-weight="700">LAYER 3: PHYSICAL &amp; VIRTUAL MEMORY SUBSYSTEMS</text>
+    <text x="450" y="24" fill="#756f64" font-size="10">Bitmap Page Allocator, 4-Level Paging (PML4), HHDM Mapping</text>
+    
+    <rect x="24" y="36" width="230" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="139" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">PMM Page Allocator</text>
+    <text x="139" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">4KB Page Frame Bitmaps</text>
+
+    <rect x="270" y="36" width="230" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="385" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">VMM 4-Level Paging</text>
+    <text x="385" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">PML4, PDPT, PD, PT Page Tables</text>
+
+    <rect x="516" y="36" width="230" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="631" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">HHDM &amp; Higher-Half</text>
+    <text x="631" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">Kernel at 0xFFFFFFFF80000000</text>
+
+    <rect x="762" y="36" width="236" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="880" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">Kernel Heap (kmalloc)</text>
+    <text x="880" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">Boundary-Tagged Allocator</text>
+  </g>
+
+  <!-- LAYER 2: INTERRUPTS, HAL & EARLY DRIVERS -->
+  <g transform="translate(40, 516)">
+    <rect width="1020" height="88" rx="6" fill="#0E1117" stroke="#1b2230" stroke-width="1.2"/>
+    <rect x="0" y="0" width="8" height="88" rx="4" fill="#172554"/>
+    <text x="24" y="24" fill="#f4f1ea" font-size="12" font-weight="700">LAYER 2: HARDWARE ABSTRACTION, INTERRUPTS &amp; HAL</text>
+    <text x="440" y="24" fill="#756f64" font-size="10">GDT/TSS, IDT 256 Vectors, 8259 PIC Remap, Dual Console</text>
+    
+    <rect x="24" y="36" width="230" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="139" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">GDT &amp; TSS (IST1)</text>
+    <text x="139" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">Dedicated Double-Fault Stack</text>
+
+    <rect x="270" y="36" width="230" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="385" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">IDT 256-Vector Gates</text>
+    <text x="385" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">Normalized Trap Registers</text>
+
+    <rect x="516" y="36" width="230" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="631" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">PCIe ECAM &amp; Bridges</text>
+    <text x="631" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">256-Bus Recursive Probing</text>
+
+    <rect x="762" y="36" width="236" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="880" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">Early Multiplexed Console</text>
+    <text x="880" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">COM1 0x3F8 UART + GOP 1024x768</text>
+  </g>
+
+  <!-- LAYER 1: FIRMWARE & BARE-METAL BOOT (Bottom) -->
+  <g transform="translate(40, 620)">
+    <rect width="1020" height="88" rx="6" fill="#0E1117" stroke="#1b2230" stroke-width="1.2"/>
+    <rect x="0" y="0" width="8" height="88" rx="4" fill="#0f172a"/>
+    <text x="24" y="24" fill="#f4f1ea" font-size="12" font-weight="700">LAYER 1: UEFI 2.0+ FIRMWARE &amp; BOOTLOADER (BOOTX64.EFI)</text>
+    <text x="490" y="24" fill="#756f64" font-size="10">PE32+ EFI Application, ACPI 2.0 RSDP Discovery, ELF64 Kernel Handoff</text>
+    
+    <rect x="24" y="36" width="230" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="139" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">UEFI 64-bit Entry</text>
+    <text x="139" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">BOOTX64.EFI Subsystem 10</text>
+
+    <rect x="270" y="36" width="230" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="385" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">GOP Linear Framebuffer</text>
+    <text x="385" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">0x80000000 (1024x768x32bpp)</text>
+
+    <rect x="516" y="36" width="230" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="631" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">ACPI 2.0 RSDP Tables</text>
+    <text x="631" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">PhysAddr: 0x000000003F77E014</text>
+
+    <rect x="762" y="36" width="236" height="40" rx="4" fill="#131720" stroke="#20293a" stroke-width="1"/>
+    <text x="880" y="55" fill="#f4f1ea" font-size="11" font-weight="600" text-anchor="middle">Kernel Entry Handoff</text>
+    <text x="880" y="68" fill="#a09a8e" font-size="9" text-anchor="middle">0x1001000 (ExitBootServices)</text>
+  </g>
+
+</svg>
