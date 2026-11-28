@@ -87,7 +87,7 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = () => {
                         className="pill-ac"
                         style={{ minHeight: '36px', fontSize: '12px' }}
                       >
-                        <span>Visit Pradite</span>
+                        <span>{project.liveUrl.includes('pradite') ? 'Visit Pradite' : project.liveUrl.includes('nerdlume') ? 'Visit NerdLume' : 'Live Platform'}</span>
                         <ArrowUpRight size={13} />
                       </a>
                     )}

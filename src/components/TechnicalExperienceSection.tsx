@@ -25,6 +25,7 @@ export const TechnicalExperienceSection: React.FC = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', marginTop: '40px' }}>
           {personalProfile.technicalExperience.map((exp) => {
             const isPradite = exp.company === 'Pradite';
+            const isNerdLume = exp.company === 'NerdLume';
             return (
               <div 
                 key={exp.company}
@@ -39,8 +40,20 @@ export const TechnicalExperienceSection: React.FC = () => {
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
                       <span style={{ fontSize: '12px', color: 'var(--ac)', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                        {isPradite ? 'Co-Founder & Lead Security Architect' : 'Geospatial Research Engineer'}
+                        {isNerdLume ? 'Founder & Lead Cloud Architect' : isPradite ? 'Co-Founder & Lead Security Architect' : 'Geospatial Research Engineer'}
                       </span>
+                      {isNerdLume && (
+                        <a
+                          href="https://nerdlume.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="pill-ac"
+                          style={{ minHeight: '28px', padding: '0 10px', fontSize: '11px' }}
+                        >
+                          <span>nerdlume.com</span>
+                          <ArrowUpRight size={11} />
+                        </a>
+                      )}
                       {isPradite && (
                         <a
                           href="https://pradite.com"

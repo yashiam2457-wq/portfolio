@@ -11,7 +11,7 @@ export const personalProfile = {
   phone: "+91 6394009063",
   status: "ACTIVE_ENGINEERING",
   terminalPrompt: "yash@kernel-node:~$",
-  summary: `Computer Science & Engineering undergraduate (AI & ML) with hands-on systems and security engineering experience. Co-Founder & Systems/Security Engineer at Pradite engineering zero-knowledge Argon2id/libsodium WebAssembly cryptography and encrypted IndexedDB storage. Architected custom bootable x86 multitasking OS kernels, local-first zero-cloud GraphRAG platforms, sub-50ms ASL computer vision pipelines, and geospatial remote sensing pipelines.`,
+  summary: `Computer Science & Engineering undergraduate (AI & ML) with hands-on systems, cloud platforms, and security engineering experience. Architected and deployed NerdLume (nerdlume.com) on Cloudflare Edge with multi-agent LLM orchestration and D1 relational storage. Co-Founder & Systems/Security Engineer at Pradite engineering zero-knowledge Argon2id/libsodium WebAssembly cryptography and encrypted IndexedDB storage. Architected custom bootable x86 multitasking OS kernels, local-first zero-cloud GraphRAG platforms, sub-50ms ASL computer vision pipelines, and geospatial remote sensing pipelines.`,
   domains: [
     {
       name: "Operating Systems & Kernel Engineering",
@@ -53,6 +53,18 @@ export const personalProfile = {
     ]
   },
   technicalExperience: [
+    {
+      company: "NerdLume",
+      role: "Founder & Lead Cloud Architect",
+      period: "2026 – Present",
+      location: "Remote • nerdlume.com",
+      highlights: [
+        "Architected and deployed NerdLume (nerdlume.com), a production AI academic platform on Cloudflare Workers edge serving scholars with <45ms TTFB latency and automated GitHub Actions CI/CD.",
+        "Engineered a promptless parameterized AI synthesis engine eliminating manual prompt formatting: converts raw topics into structured notes, step-by-step numerical derivations, runnable code, and practical/assignment files via multi-agent failover orchestration (Gemini, Groq, Mistral).",
+        "Built edge persistence with Cloudflare D1 (SQLite) and KV caching, automated Razorpay HMAC-SHA256 payment webhooks, 3D Leitner flashcards, and a 45-minute timed examination simulator."
+      ],
+      technologies: ["Next.js 14", "TypeScript", "Cloudflare Workers", "Cloudflare D1", "Python", "LLM Orchestration", "Razorpay", "Tailwind CSS"]
+    },
     {
       company: "Pradite",
       role: "Co-Founder & Systems / Security Engineer",
@@ -116,6 +128,8 @@ export const personalProfile = {
     linkedin: "https://linkedin.com/in/yash-gupta-b9b632339",
     email: "mailto:yashgupta.9413work@gmail.com",
     gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=yashgupta.9413work@gmail.com",
+    nerdlume: "https://nerdlume.com",
+    pradite: "https://pradite.com",
     resume: `${import.meta.env.BASE_URL}Yash_Gupta_Resume.pdf`
   }
 };

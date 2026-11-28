@@ -8,9 +8,9 @@ export const skillsData: { category: string; description: string; skills: SkillI
       {
         name: "Python",
         category: "Languages",
-        verifiedIn: ["Enterprise GraphRAG", "Stock AI", "Hand Sign Translator", "India Space Academy"],
+        verifiedIn: ["NerdLume", "Enterprise GraphRAG", "Stock AI", "Hand Sign Translator", "India Space Academy"],
         depth: "Core / Production",
-        highlights: "FastAPI, PyTorch, Scikit-Learn, NumPy, NetworkX, Google Earth Engine, pytest, asynchronous orchestration."
+        highlights: "ThreadingHTTPServer, Multi-agent LLM orchestration, FastAPI, PyTorch, Scikit-Learn, NumPy, NetworkX, pytest."
       },
       {
         name: "C & C++",
@@ -29,16 +29,16 @@ export const skillsData: { category: string; description: string; skills: SkillI
       {
         name: "SQL",
         category: "Languages",
-        verifiedIn: ["Stock AI", "Offline Roleplay AI", "Pradite"],
+        verifiedIn: ["NerdLume", "Stock AI", "Offline Roleplay AI", "Pradite"],
         depth: "Core / Production",
-        highlights: "Relational schema design, SQLite multi-table persistence, indexing, ACID transactions, and query optimization."
+        highlights: "Cloudflare D1 (edge SQLite), relational schema design, multi-table persistence, indexing, and ACID transactions."
       },
       {
-        name: "JavaScript (ES6+) & HTML5/CSS3",
+        name: "TypeScript, Next.js & React",
         category: "Languages",
-        verifiedIn: ["Pradite", "Enterprise GraphRAG UI", "Portfolio"],
+        verifiedIn: ["NerdLume", "Pradite", "Enterprise GraphRAG UI", "Portfolio"],
         depth: "Core / Production",
-        highlights: "Modern asynchronous JavaScript, Cytoscape.js graph visualizers, IndexedDB client caching, responsive HUD CSS."
+        highlights: "Next.js 14 App Router, TypeScript strict typing, Tailwind CSS, Framer Motion, IndexedDB client caching, responsive HUD."
       }
     ]
   },
@@ -148,6 +148,20 @@ export const skillsData: { category: string; description: string; skills: SkillI
         verifiedIn: ["Pradite"],
         depth: "Core / Production",
         highlights: "Encrypted client-side storage patterns ensuring user prompts and context caches remain encrypted at rest."
+      },
+      {
+        name: "Edge Compute & Serverless (Cloudflare Workers, D1 & KV)",
+        category: "Backend",
+        verifiedIn: ["NerdLume"],
+        depth: "Core / Production",
+        highlights: "Cloudflare Workers edge routing, D1 relational SQLite persistence, KV distributed caching, sub-45ms TTFB."
+      },
+      {
+        name: "Payment Gateways & Webhooks (Razorpay HMAC-SHA256)",
+        category: "Backend",
+        verifiedIn: ["NerdLume"],
+        depth: "Core / Production",
+        highlights: "Cryptographic signature validation, transactional webhook fulfillment, and recurring subscription lifecycle management."
       },
       {
         name: "FastAPI & RESTful APIs",

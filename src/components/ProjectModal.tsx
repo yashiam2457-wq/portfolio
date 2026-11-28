@@ -91,7 +91,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 className="pill-ac"
                 style={{ minHeight: '38px', fontSize: '12px' }}
               >
-                <span>Visit Pradite</span>
+                <span>{project.liveUrl.includes('pradite') ? 'Visit Pradite' : project.liveUrl.includes('nerdlume') ? 'Visit NerdLume' : 'Live Platform'}</span>
                 <ArrowUpRight size={14} />
               </a>
             )}

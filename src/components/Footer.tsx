@@ -91,6 +91,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
               LinkedIn
             </a>
             <a 
+              href="https://nerdlume.com" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              style={{ color: 'var(--mut)', textDecoration: 'none' }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--ac)')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--mut)')}
+            >
+              NerdLume
+            </a>
+            <a 
               href="https://pradite.com" 
               target="_blank" 
               rel="noopener noreferrer" 

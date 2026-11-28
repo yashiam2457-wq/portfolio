@@ -52,6 +52,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           </button>
 
           <a 
+            href="https://nerdlume.com" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="pill-dim"
+          >
+            <span>Visit NerdLume</span>
+            <ArrowUpRight size={14} />
+          </a>
+
+          <a 
             href="https://pradite.com" 
             target="_blank" 
             rel="noopener noreferrer" 

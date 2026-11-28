@@ -203,6 +203,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                 </a>
 
                 <a 
+                  href="https://nerdlume.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="pill-dim"
+                  style={{ minHeight: '36px', fontSize: '12px' }}
+                >
+                  <span>NerdLume</span>
+                  <ArrowUpRight size={13} />
+                </a>
+
+                <a 
                   href="https://pradite.com" 
                   target="_blank" 
                   rel="noopener noreferrer" 
