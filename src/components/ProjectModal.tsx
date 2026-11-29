@@ -71,7 +71,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           <div>
             <div className="kick" style={{ marginBottom: '10px' }}>
               <i></i>
-              <span>{project.codename} · Version {project.version} · {project.period}</span>
+              <span>{project.codename.replace(/_/g, ' ')} · Version {project.version} · {project.period}</span>
             </div>
 
             <h2 className="h-editorial-md" style={{ color: 'var(--fg)', marginBottom: '8px' }}>
@@ -173,7 +173,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               borderRadius: '999px',
               fontWeight: 600
             }}>
-              {project.codename} · {project.version}
+              {project.codename.replace(/_/g, ' ')} · {project.version}
             </span>
           </div>
 

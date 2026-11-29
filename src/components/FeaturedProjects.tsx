@@ -124,7 +124,7 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = () => {
                       <Sliders size={13} className="spec-icon" />
                       <span className="spec-title">Architecture &amp; Specifications</span>
                     </div>
-                    <span className="spec-badge">{project.codename}</span>
+                    <span className="spec-badge">{project.codename.replace(/_/g, ' ')}</span>
                   </div>
 
                   <div className="spec-body">

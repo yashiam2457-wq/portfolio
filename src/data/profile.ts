@@ -71,7 +71,7 @@ export const personalProfile = {
       period: "June 2026 – Present",
       location: "Kanpur, India",
       highlights: [
-        "Co-Founded and engineered Pradite (pradite.com), a privacy-first verification tool built in Kanpur that checks code written by AI agents and only flags issues it can prove with actual test failures or execution traces.",
+        "Co-founded and engineered Pradite (pradite.com), a privacy-first verification tool built in Kanpur that checks code written by AI agents and only flags issues it can prove with actual test failures or execution traces.",
         "Architected client-side Key Derivation Function (KDF) using Argon2id compiled via libsodium (WebAssembly), establishing zero-knowledge cryptographic authentication where code and credentials never reach the server.",
         "Engineered local-first repository verification via File System Access API (FSAA) and encrypted client-side IndexedDB storage, guaranteeing verification traces and context caches remain strictly encrypted at rest."
       ],
