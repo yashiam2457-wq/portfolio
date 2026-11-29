@@ -3,14 +3,14 @@ import { Project } from '../types/portfolio';
 export const projectsData: Project[] = [
 {
     id: "pradite-platform",
-    title: "Pradite: Zero-Knowledge Privacy AI Platform",
+    title: "Pradite: Privacy-First AI Code Verification Tool",
     codename: "PROJECT_PRADITE",
     version: "1.0.0-Production",
     category: "Cloud Platforms",
-    tagline: "Privacy-first BYOK AI development platform with client-side Argon2id key derivation and encrypted IndexedDB storage.",
-    headlineSummary: "Co-Founded and engineered the systems and security architecture for Pradite, a production privacy-first AI platform. Architected client-side Key Derivation Functions (KDF) using Argon2id compiled via libsodium WebAssembly, establishing zero-knowledge cryptographic authentication where user credentials never reach the server. Engineered encrypted client-side storage patterns using IndexedDB, guaranteeing user prompts and context caches remain strictly encrypted at rest in the browser.",
-    domains: ["Zero-Knowledge Security", "WebAssembly Cryptography", "Argon2id", "IndexedDB", "Client-Side Encryption"],
-    techStack: ["Argon2id", "libsodium (WebAssembly)", "IndexedDB", "React", "TypeScript", "Tailwind CSS", "Playwright"],
+    tagline: "Privacy-first verification tool built in Kanpur that checks code written by AI agents and only flags issues it can prove with actual test failures or execution traces.",
+    headlineSummary: "Co-Founded and engineered the systems and security architecture for Pradite (pradite.com), a privacy-first verification tool built in Kanpur that checks code written by AI agents and only flags issues it can prove with actual test failures or execution traces. Architected client-side Key Derivation Functions (KDF) using Argon2id compiled via libsodium WebAssembly, establishing zero-knowledge cryptographic authentication where user source code, tests, and credentials never reach external servers. Engineered local repository mounting via File System Access API (FSAA) and encrypted client-side storage using IndexedDB, guaranteeing test execution traces and context caches remain strictly protected at rest in the browser.",
+    domains: ["AI Code Verification", "Zero-Knowledge Security", "WebAssembly Cryptography", "Argon2id", "Execution Traces", "Client-Side Encryption"],
+    techStack: ["Argon2id", "libsodium (WebAssembly)", "File System Access API", "Monaco Editor", "IndexedDB", "React 19", "TypeScript", "Vitest", "Playwright"],
     status: "Production Stable",
     period: "June 2026 – Present",
     liveUrl: "https://pradite.com",
@@ -34,14 +34,20 @@ export const projectsData: Project[] = [
       ]
     },
     metrics: [
+      { label: "Verification Standard", value: "Empirical Proof", detail: "Concrete test failures & execution traces" },
       { label: "Cryptography", value: "Argon2id + WASM", detail: "libsodium client-side derivation" },
-      { label: "Credential Exposure", value: "Zero Server-Side", detail: "Zero-knowledge authentication" },
-      { label: "Encrypted Storage", value: "IndexedDB at Rest", detail: "Strict browser-level isolation" },
-      { label: "Test Coverage", value: "Cryptographic Suites", detail: "Key derivation & memory isolation" }
+      { label: "Code Exposure", value: "Zero Server-Side", detail: "FSAA local-first browser mounting" },
+      { label: "Encrypted Storage", value: "IndexedDB at Rest", detail: "Strict browser-level isolation" }
     ],
-    problemStatement: `Engineers and enterprises are reluctant to adopt modern AI tooling because standard platforms transmit sensitive API keys, proprietary codebases, and confidential prompts directly to third-party cloud servers. A compromised backend or malicious insider could expose an organization's most sensitive intellectual property. The mission was to build a zero-knowledge BYOK (Bring Your Own Key) environment where all key derivation, encryption, and local cache persistence occur strictly inside the client's browser.`,
-    architecturalOverview: `Pradite's security model is anchored in client-side cryptography. When a user authenticates, their master key is derived inside the browser using libsodium compiled to WebAssembly with Argon2id (configured with memory-hard parameters: 64MB memory cost, 3 iterations). The resulting 256-bit key never leaves the client. Sensitive data—such as model API keys, conversation histories, and document embeddings—is encrypted using authenticated AES-GCM before being persisted into an isolated IndexedDB storage partition. The server acts exclusively as an unprivileged zero-knowledge sync facilitator, unable to decrypt user payloads.`,
+    problemStatement: `Autonomous AI coding agents frequently hallucinate bug fixes, introduce subtle regressions, and trigger noisy false-positive warnings that waste engineering hours. Standard analysis tools also require transmitting proprietary codebases and test suites to third-party cloud servers. Pradite was engineered in Kanpur as a privacy-first verification platform that evaluates agent-generated code with empirical rigor—refusing to flag any defect unless it can be deterministically reproduced with concrete test failures or real execution traces, all while enforcing zero-knowledge client-side privacy.`,
+    architecturalOverview: `Pradite pairs local-first verification with client-side cryptography. When code is evaluated, the File System Access API mounts the local project directly into the browser workspace without remote uploads. Test runners and execution tracers run checks against the codebase, isolating true regressions from speculative style lints. For synchronization and collaborative workflows, the master key is derived inside the browser using libsodium compiled to WebAssembly with Argon2id (64MB memory cost, 3 iterations). Sensitive verification logs and context caches are encrypted client-side before syncing ciphertext envelopes to cloud persistence, ensuring zero server knowledge of proprietary code or test suites.`,
     subsystems: [
+      {
+        name: "Deterministic Verification & Trace Engine",
+        responsibility: "Executes test suites and collects execution traces to empirically prove regressions in AI-generated code before surfacing alerts.",
+        evidence: "src/lib/ (trace verification & runner)",
+        status: "verified"
+      },
       {
         name: "Client-Side Argon2id WASM Engine",
         responsibility: "Executes memory-hard key derivation inside the browser sandbox, rendering brute-force attacks infeasible.",
@@ -49,21 +55,15 @@ export const projectsData: Project[] = [
         status: "verified"
       },
       {
+        name: "FSAA Local Repository Bridge",
+        responsibility: "Mounts and inspects local repositories directly in-browser without server uploads or container cloning.",
+        evidence: "src/lib/fsaa/ (File System Access API)",
+        status: "verified"
+      },
+      {
         name: "Encrypted IndexedDB Storage Partition",
-        responsibility: "Stores ciphertext envelopes locally at rest, ensuring prompt histories remain inaccessible to external scripts.",
+        responsibility: "Stores ciphertext envelopes locally at rest, ensuring verification traces remain inaccessible to external scripts.",
         evidence: "src/contexts/ (encrypted IndexedDB isolation)",
-        status: "verified"
-      },
-      {
-        name: "Zero-Knowledge Authentication Protocol",
-        responsibility: "Attests client identity to backend services without ever transmitting plain master passwords or decrypted keys.",
-        evidence: "src/services/ (zero-knowledge envelope protocol)",
-        status: "verified"
-      },
-      {
-        name: "BYOK Provider Dispatcher",
-        responsibility: "Dispatches direct, encrypted API requests from the browser to model providers without intermediary proxy storage.",
-        evidence: "Live production deployment at pradite.com",
         status: "verified"
       }
     ],
