@@ -11,7 +11,7 @@
   <style>
     @page {
       size: A4 portrait;
-      margin: 6mm 8.5mm 5mm 8.5mm;
+      margin: 5mm 8mm 4mm 8mm;
     }
 
     *,
@@ -25,8 +25,8 @@
     html,
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      font-size: 8.15pt;
-      line-height: 1.28;
+      font-size: 8pt;
+      line-height: 1.25;
       color: #1e293b;
       background-color: #ffffff;
       -webkit-font-smoothing: antialiased;
@@ -40,8 +40,8 @@
 
     /* Header inspired by best-resume-ever (cool/dapper theme) */
     header {
-      padding-bottom: 5px;
-      margin-bottom: 4.5px;
+      padding-bottom: 4px;
+      margin-bottom: 3.5px;
       border-bottom: 1.5px solid #0f172a;
       display: flex;
       justify-content: space-between;
@@ -53,7 +53,7 @@
     }
 
     h1.name {
-      font-size: 19.5pt;
+      font-size: 19pt;
       font-weight: 700;
       letter-spacing: -0.4px;
       color: #0f172a;
@@ -63,7 +63,7 @@
     }
 
     .headline {
-      font-size: 9.1pt;
+      font-size: 8.8pt;
       font-weight: 600;
       color: #2563eb;
       letter-spacing: 0.1px;
@@ -74,7 +74,7 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 2px;
-      font-size: 7.8pt;
+      font-size: 7.7pt;
       color: #475569;
       font-weight: 500;
       text-align: right;
@@ -103,11 +103,11 @@
 
     /* Section Headings with best-resume-ever accent indicator */
     section {
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     h2.section-title {
-      font-size: 8.8pt;
+      font-size: 8.6pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -116,23 +116,23 @@
       align-items: center;
       gap: 6px;
       border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 1.5px;
-      margin-bottom: 3px;
+      padding-bottom: 1.2px;
+      margin-bottom: 2.5px;
     }
 
     h2.section-title::before {
       content: "";
       display: inline-block;
       width: 3.5px;
-      height: 10.5px;
+      height: 10px;
       background-color: #2563eb;
       border-radius: 1px;
     }
 
     /* Professional Summary */
     .summary-text {
-      font-size: 8.0pt;
-      line-height: 1.29;
+      font-size: 7.9pt;
+      line-height: 1.25;
       color: #334155;
       text-align: justify;
     }
@@ -141,19 +141,19 @@
     .skills-block {
       display: flex;
       flex-direction: column;
-      gap: 1.3px;
+      gap: 1.2px;
     }
 
     .skill-row {
-      font-size: 8.0pt;
-      line-height: 1.25;
+      font-size: 7.9pt;
+      line-height: 1.22;
       display: flex;
     }
 
     .skill-label {
       font-weight: 700;
       color: #0f172a;
-      min-width: 152px;
+      min-width: 150px;
       flex-shrink: 0;
     }
 
@@ -163,14 +163,14 @@
 
     /* Projects / Experience items */
     .item-block {
-      margin-bottom: 3.2px;
+      margin-bottom: 2.5px;
     }
 
     .item-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 1px;
+      margin-bottom: 0.8px;
     }
 
     .item-title-group {
@@ -180,19 +180,19 @@
     }
 
     .item-title {
-      font-size: 8.5pt;
+      font-size: 8.4pt;
       font-weight: 700;
       color: #0f172a;
     }
 
     .item-tech {
-      font-size: 7.7pt;
+      font-size: 7.6pt;
       font-weight: 600;
       color: #2563eb;
     }
 
     .item-meta {
-      font-size: 7.8pt;
+      font-size: 7.7pt;
       font-weight: 600;
       color: #475569;
       white-space: nowrap;
@@ -207,10 +207,10 @@
     ul.bullet-list li {
       position: relative;
       padding-left: 10px;
-      font-size: 7.9pt;
-      line-height: 1.23;
+      font-size: 7.8pt;
+      line-height: 1.21;
       color: #334155;
-      margin-bottom: 0.9px;
+      margin-bottom: 0.6px;
     }
 
     ul.bullet-list li::before {
@@ -236,33 +236,33 @@
     }
 
     .edu-title {
-      font-size: 8.5pt;
+      font-size: 8.4pt;
       font-weight: 700;
       color: #0f172a;
     }
 
     .edu-school {
-      font-size: 8.2pt;
+      font-size: 8.1pt;
       font-weight: 500;
       color: #334155;
     }
 
     .edu-meta {
-      font-size: 7.8pt;
+      font-size: 7.7pt;
       font-weight: 600;
       color: #475569;
     }
 
     .edu-details {
-      font-size: 7.8pt;
+      font-size: 7.7pt;
       color: #475569;
-      margin-top: 1px;
-      line-height: 1.23;
+      margin-top: 0.8px;
+      line-height: 1.21;
     }
 
     @media print {
       body {
-        font-size: 8.15pt;
+        font-size: 8pt;
         background: transparent;
       }
 
@@ -314,7 +314,7 @@
     <section>
       <h2 class="section-title">Professional Summary</h2>
       <p class="summary-text">
-        Computer Science &amp; Engineering candidate specializing in <strong>AI/ML, Cloud Platforms, and Low-Level Systems</strong> with demonstrated experience shipping production software and bare-metal architectures. Co-founder and systems architect at <strong><a href="https://pradite.com" style="color:#2563eb;text-decoration:none;font-weight:600;">https://pradite.com</a></strong>, a privacy-first verification engine that validates code written by AI agents—flagging only defects proven through concrete test failures and execution traces via client-side Argon2id WASM cryptography and File System Access API (FSAA). Creator of <strong><a href="https://nerdlume.com" style="color:#2563eb;text-decoration:none;font-weight:600;">https://nerdlume.com</a></strong>, an edge-native multi-agent academic synthesis platform with <strong>&lt;45ms TTFB latency</strong>, a <strong>custom bootable 16-bit OS kernel</strong> from bare metal, and an ASL computer vision system operating at <strong>&ge;90% accuracy with &lt;50ms latency</strong>. Fast learner and hackathon winner seeking high-impact engineering opportunities.
+        Computer Science &amp; Engineering candidate specializing in <strong>AI/ML, Cloud Platforms, and Low-Level Systems</strong> with demonstrated experience shipping production software and bare-metal architectures. Co-founder and systems architect at <strong>Pradite <a href="https://pradite.com" style="color:#2563eb;text-decoration:none;font-weight:600;">https://pradite.com</a></strong>, a privacy-first verification engine that validates code written by AI agents—flagging only defects proven through concrete test failures and execution traces via client-side Argon2id WASM cryptography and File System Access API (FSAA). Creator of <strong>NerdLume <a href="https://nerdlume.com" style="color:#2563eb;text-decoration:none;font-weight:600;">https://nerdlume.com</a></strong>, an edge-native multi-agent academic synthesis platform with <strong>&lt;45ms TTFB latency</strong>, a <strong>custom bootable 16-bit OS kernel</strong> from bare metal, and an ASL computer vision system operating at <strong>&ge;90% accuracy with &lt;50ms latency</strong>. Fast learner and hackathon winner seeking high-impact engineering opportunities.
       </p>
     </section>
 
@@ -349,7 +349,7 @@
       <div class="item-block">
         <div class="item-header">
           <div class="item-title-group">
-            <span class="item-title"><a href="https://pradite.com" target="_blank" style="color:#2563eb;text-decoration:none;font-weight:700;">https://pradite.com</a> — Privacy-First AI Code Verification Engine</span>
+            <span class="item-title"><a href="https://pradite.com" target="_blank" style="color:#2563eb;text-decoration:none;font-weight:700;">Pradite</a> (https://pradite.com) — Privacy-First AI Code Verification Engine</span>
             <span class="item-tech">| Argon2id (libsodium WASM), File System Access API, Monaco Editor, IndexedDB, TypeScript, React 19</span>
           </div>
           <span class="item-meta">2026 – Present</span>
@@ -365,7 +365,7 @@
       <div class="item-block">
         <div class="item-header">
           <div class="item-title-group">
-            <span class="item-title"><a href="https://nerdlume.com" target="_blank" style="color:#2563eb;text-decoration:none;font-weight:700;">https://nerdlume.com</a> — Edge-Native AI Academic Synthesis Platform</span>
+            <span class="item-title"><a href="https://nerdlume.com" target="_blank" style="color:#2563eb;text-decoration:none;font-weight:700;">NerdLume</a> (https://nerdlume.com) — Edge-Native AI Academic Synthesis Platform</span>
             <span class="item-tech">| Next.js 14, Cloudflare Workers, D1 (SQLite), KV Cache, Python, Razorpay</span>
           </div>
           <span class="item-meta">2025 – Present</span>
