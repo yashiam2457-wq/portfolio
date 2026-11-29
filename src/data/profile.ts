@@ -11,7 +11,7 @@ export const personalProfile = {
   phone: "+91 6394009063",
   status: "ACTIVE_ENGINEERING",
   terminalPrompt: "yash@kernel-node:~$",
-  summary: `Computer Science & Engineering undergraduate (AI & ML) with hands-on systems, cloud platforms, and security engineering experience. Architected and deployed NerdLume (nerdlume.com) on Cloudflare Edge with multi-agent LLM orchestration and D1 relational storage. Co-Founder & Systems/Security Engineer at Pradite (pradite.com), a privacy-first verification tool built in Kanpur that checks code written by AI agents and only flags issues it can prove with actual test failures or execution traces. Architected custom bootable x86 multitasking OS kernels, local-first zero-cloud GraphRAG platforms, sub-50ms ASL computer vision pipelines, and geospatial remote sensing pipelines.`,
+  summary: `Computer Science & Engineering undergraduate (AI & ML) with hands-on systems, cloud platforms, and security engineering experience. Architected and deployed NerdLume (nerdlume.com) on Cloudflare Edge with multi-agent LLM orchestration and D1 relational storage. Co-Founder & Systems/Security Engineer at Pradite (pradite.com), a privacy-first verification tool that checks code written by AI agents and only flags issues it can prove with actual test failures or execution traces. Architected custom bootable x86 multitasking OS kernels, local-first zero-cloud GraphRAG platforms, sub-50ms ASL computer vision pipelines, and geospatial remote sensing pipelines.`,
   domains: [
     {
       name: "Operating Systems & Kernel Engineering",
@@ -71,7 +71,7 @@ export const personalProfile = {
       period: "June 2026 – Present",
       location: "Kanpur, India",
       highlights: [
-        "Co-founded and engineered Pradite (pradite.com), a privacy-first verification tool built in Kanpur that checks code written by AI agents and only flags issues it can prove with actual test failures or execution traces.",
+        "Co-founded and engineered Pradite (pradite.com), a privacy-first verification tool that checks code written by AI agents and only flags issues it can prove with actual test failures or execution traces.",
         "Architected client-side Key Derivation Function (KDF) using Argon2id compiled via libsodium (WebAssembly), establishing zero-knowledge cryptographic authentication where code and credentials never reach the server.",
         "Engineered local-first repository verification via File System Access API (FSAA) and encrypted client-side IndexedDB storage, guaranteeing verification traces and context caches remain strictly encrypted at rest."
       ],
