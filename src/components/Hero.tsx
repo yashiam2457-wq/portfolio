@@ -31,7 +31,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
         {/* Concise, Human Engineering Description */}
         <p className="sub-editorial" style={{ maxWidth: '58ch', fontSize: '18px', color: 'var(--mut)' }}>
-          Undergraduate engineer at Kanpur Institute of Technology (AKTU) specializing in low-level operating systems and machine learning. Co-founder and security architect at Pradite (privacy-first verification for AI agent code). I build 16-bit real-mode bare-metal kernels, client-side WebAssembly cryptography, and offline knowledge graph retrieval engines that execute without external cloud APIs.
+          Undergraduate engineer at Kanpur Institute of Technology (AKTU) specializing in low-level operating systems and machine learning. Co-Founder, Software Engineer at Pradite (verification engine for AI-generated code). I build 16-bit real-mode bare-metal kernels, client-side WebAssembly cryptography, and offline knowledge graph retrieval engines that execute without external cloud APIs.
         </p>
 
         {/* Primary Action Pills */}

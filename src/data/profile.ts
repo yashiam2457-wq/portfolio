@@ -11,7 +11,7 @@ export const personalProfile = {
   phone: "+91 6394009063",
   status: "ACTIVE_ENGINEERING",
   terminalPrompt: "yash@kernel-node:~$",
-  summary: `Computer Science & Engineering undergraduate (AI & ML) with hands-on systems, cloud platforms, and security engineering experience. Architected and deployed NerdLume (nerdlume.com) on Cloudflare Edge with multi-agent LLM orchestration and D1 relational storage. Co-Founder & Systems/Security Engineer at Pradite (pradite.com), a privacy-first verification tool that checks code written by AI agents and only flags issues it can prove with actual test failures or execution traces. Architected custom bootable x86 multitasking OS kernels, local-first zero-cloud GraphRAG platforms, sub-50ms ASL computer vision pipelines, and geospatial remote sensing pipelines.`,
+  summary: `Computer Science & Engineering undergraduate (AI & ML) with hands-on systems, cloud platforms, and security engineering experience. Architected and deployed NerdLume (nerdlume.com) on Cloudflare Edge with multi-agent LLM orchestration and D1 relational storage. Co-Founder, Software Engineer at Pradite (pradite.com), a verification engine for AI-generated code that reports a defect only when a deterministic test failure or execution trace confirms it. Architected custom bootable x86 multitasking OS kernels, local-first zero-cloud GraphRAG platforms, sub-50ms ASL computer vision pipelines, and geospatial remote sensing pipelines.`,
   domains: [
     {
       name: "Operating Systems & Kernel Engineering",
@@ -67,15 +67,15 @@ export const personalProfile = {
     },
     {
       company: "Pradite",
-      role: "Co-Founder & Systems / Security Engineer",
-      period: "June 2026 – Present",
+      role: "Co-Founder, Software Engineer",
+      period: "2026 to Present",
       location: "Kanpur, India",
       highlights: [
-        "Co-founded and engineered Pradite (pradite.com), a privacy-first verification tool that checks code written by AI agents and only flags issues it can prove with actual test failures or execution traces.",
-        "Architected client-side Key Derivation Function (KDF) using Argon2id compiled via libsodium (WebAssembly), establishing zero-knowledge cryptographic authentication where code and credentials never reach the server.",
-        "Engineered local-first repository verification via File System Access API (FSAA) and encrypted client-side IndexedDB storage, guaranteeing verification traces and context caches remain strictly encrypted at rest."
+        "Co-founded Pradite, a verification engine for AI-generated code that reports a defect only when a deterministic test failure or execution trace confirms it. That cuts out the guesswork findings that make AI code review noisy.",
+        "Built client-side encryption so users' code and verification traces never leave the browser unencrypted. Keys are derived with Argon2id (libsodium in WebAssembly, 64 MB memory, 3 passes), and the data syncs to the cloud as encrypted envelopes the server cannot read.",
+        "Built a local-first workspace on the File System Access API and Monaco Editor. It opens and verifies a repository inside the browser without uploading any source code, and includes codebase indexing, diff inspection and cross-checking of results across several LLMs."
       ],
-      technologies: ["Argon2id", "libsodium (WebAssembly)", "File System Access API", "IndexedDB", "TypeScript", "React 19", "Cryptographic Testing", "CI/CD"]
+      technologies: ["TypeScript", "React 19", "libsodium (WebAssembly)", "Argon2id", "IndexedDB", "File System Access API", "Monaco Editor"]
     },
     {
       company: "India Space Academy",

@@ -11,7 +11,7 @@
   <style>
     @page {
       size: A4 portrait;
-      margin: 5mm 8mm 4mm 8mm;
+      margin: 7.5mm 10mm 6.5mm 10mm;
     }
 
     *,
@@ -25,8 +25,8 @@
     html,
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      font-size: 8pt;
-      line-height: 1.25;
+      font-size: 8.7pt;
+      line-height: 1.32;
       color: #1e293b;
       background-color: #ffffff;
       -webkit-font-smoothing: antialiased;
@@ -38,14 +38,15 @@
       margin: 0 auto;
     }
 
-    /* Header inspired by best-resume-ever (cool/dapper theme) */
+    /* Clean Modern Engineering Header */
     header {
-      padding-bottom: 4px;
-      margin-bottom: 3.5px;
-      border-bottom: 1.5px solid #0f172a;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 2px solid #0f172a;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
+      gap: 14px;
     }
 
     .header-left {
@@ -53,28 +54,27 @@
     }
 
     h1.name {
-      font-size: 19pt;
+      font-size: 21pt;
       font-weight: 700;
-      letter-spacing: -0.4px;
+      letter-spacing: -0.5px;
       color: #0f172a;
-      text-transform: uppercase;
-      line-height: 1.05;
-      margin-bottom: 2px;
+      line-height: 1.08;
+      margin-bottom: 3px;
     }
 
     .headline {
-      font-size: 8.8pt;
+      font-size: 9.6pt;
       font-weight: 600;
-      color: #2563eb;
-      letter-spacing: 0.1px;
+      color: #1d4ed8;
+      letter-spacing: 0.05px;
     }
 
     .contact-bar {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 2px;
-      font-size: 7.7pt;
+      gap: 3px;
+      font-size: 8.6pt;
       color: #475569;
       font-weight: 500;
       text-align: right;
@@ -84,6 +84,8 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .contact-bar a {
@@ -93,67 +95,54 @@
     }
 
     .contact-bar a:hover {
-      color: #2563eb;
+      color: #1d4ed8;
       text-decoration: underline;
     }
 
     .separator {
-      color: #94a3b8;
+      color: #cbd5e1;
     }
 
-    /* Section Headings with best-resume-ever accent indicator */
+    /* Section Headings */
     section {
-      margin-bottom: 3px;
+      margin-bottom: 5.5px;
     }
 
     h2.section-title {
-      font-size: 8.6pt;
+      font-size: 9.3pt;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.7px;
       color: #0f172a;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 1.2px;
-      margin-bottom: 2.5px;
-    }
-
-    h2.section-title::before {
-      content: "";
-      display: inline-block;
-      width: 3.5px;
-      height: 10px;
-      background-color: #2563eb;
-      border-radius: 1px;
+      border-bottom: 1.2px solid #cbd5e1;
+      padding-bottom: 1.5px;
+      margin-bottom: 3.5px;
     }
 
     /* Professional Summary */
     .summary-text {
-      font-size: 7.9pt;
-      line-height: 1.25;
+      font-size: 8.6pt;
+      line-height: 1.33;
       color: #334155;
-      text-align: justify;
     }
 
     /* Technical Skills */
     .skills-block {
       display: flex;
       flex-direction: column;
-      gap: 1.2px;
+      gap: 1.8px;
     }
 
     .skill-row {
-      font-size: 7.9pt;
-      line-height: 1.22;
+      font-size: 8.55pt;
+      line-height: 1.3;
       display: flex;
     }
 
     .skill-label {
       font-weight: 700;
       color: #0f172a;
-      min-width: 150px;
+      min-width: 168px;
       flex-shrink: 0;
     }
 
@@ -163,36 +152,38 @@
 
     /* Projects / Experience items */
     .item-block {
-      margin-bottom: 2.5px;
+      margin-bottom: 4.5px;
     }
 
     .item-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 0.8px;
+      gap: 8px;
+      margin-bottom: 1.5px;
     }
 
     .item-title-group {
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
       gap: 5px;
     }
 
     .item-title {
-      font-size: 8.4pt;
+      font-size: 9.1pt;
       font-weight: 700;
       color: #0f172a;
     }
 
     .item-tech {
-      font-size: 7.6pt;
+      font-size: 8.2pt;
       font-weight: 600;
-      color: #2563eb;
+      color: #1d4ed8;
     }
 
     .item-meta {
-      font-size: 7.7pt;
+      font-size: 8.3pt;
       font-weight: 600;
       color: #475569;
       white-space: nowrap;
@@ -206,20 +197,20 @@
 
     ul.bullet-list li {
       position: relative;
-      padding-left: 10px;
-      font-size: 7.8pt;
-      line-height: 1.21;
+      padding-left: 11px;
+      font-size: 8.55pt;
+      line-height: 1.3;
       color: #334155;
-      margin-bottom: 0.6px;
+      margin-bottom: 1.5px;
     }
 
     ul.bullet-list li::before {
       content: "•";
       position: absolute;
-      left: 1px;
-      top: -0.5px;
-      color: #2563eb;
-      font-size: 8.5pt;
+      left: 2px;
+      top: 0;
+      color: #1d4ed8;
+      font-size: 9.5pt;
       font-weight: bold;
     }
 
@@ -233,36 +224,38 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 10px;
     }
 
     .edu-title {
-      font-size: 8.4pt;
+      font-size: 9.5pt;
       font-weight: 700;
       color: #0f172a;
     }
 
     .edu-school {
-      font-size: 8.1pt;
+      font-size: 9.1pt;
       font-weight: 500;
       color: #334155;
     }
 
     .edu-meta {
-      font-size: 7.7pt;
+      font-size: 8.8pt;
       font-weight: 600;
       color: #475569;
+      white-space: nowrap;
     }
 
     .edu-details {
-      font-size: 7.7pt;
+      font-size: 8.8pt;
       color: #475569;
-      margin-top: 0.8px;
-      line-height: 1.21;
+      margin-top: 2px;
+      line-height: 1.34;
     }
 
     @media print {
       body {
-        font-size: 8pt;
+        font-size: 8.7pt;
         background: transparent;
       }
 
@@ -297,9 +290,9 @@
           <span><a href="mailto:yashpt.0704@gmail.com">yashpt.0704@gmail.com</a></span>
         </div>
         <div class="contact-row">
-          <span><a href="https://pradite.com" target="_blank">https://pradite.com</a></span>
+          <span><a href="https://pradite.com" target="_blank">pradite.com</a></span>
           <span class="separator">•</span>
-          <span><a href="https://nerdlume.com" target="_blank">https://nerdlume.com</a></span>
+          <span><a href="https://nerdlume.com" target="_blank">nerdlume.com</a></span>
           <span class="separator">•</span>
           <span><a href="https://yashiam2457-wq.github.io/portfolio/" target="_blank">Portfolio</a></span>
           <span class="separator">•</span>
@@ -314,7 +307,7 @@
     <section>
       <h2 class="section-title">Professional Summary</h2>
       <p class="summary-text">
-        Computer Science &amp; Engineering candidate specializing in <strong>AI/ML, Cloud Platforms, and Low-Level Systems</strong> with demonstrated experience shipping production software and bare-metal architectures. Co-founder and systems architect at <strong>Pradite <a href="https://pradite.com" style="color:#2563eb;text-decoration:none;font-weight:600;">https://pradite.com</a></strong>, a privacy-first verification engine that validates code written by AI agents—flagging only defects proven through concrete test failures and execution traces via client-side Argon2id WASM cryptography and File System Access API (FSAA). Creator of <strong>NerdLume <a href="https://nerdlume.com" style="color:#2563eb;text-decoration:none;font-weight:600;">https://nerdlume.com</a></strong>, an edge-native multi-agent academic synthesis platform with <strong>&lt;45ms TTFB latency</strong>, a <strong>custom bootable 16-bit OS kernel</strong> from bare metal, and an ASL computer vision system operating at <strong>&ge;90% accuracy with &lt;50ms latency</strong>. Fast learner and hackathon winner seeking high-impact engineering opportunities.
+        Computer Science &amp; Engineering candidate specializing in <strong>AI/ML, Cloud Platforms, and Low-Level Systems</strong>. Co-Founder, Software Engineer at <strong><a href="https://pradite.com" style="color:#2563eb;text-decoration:none;font-weight:600;">pradite.com</a></strong>, an AI code verification engine with Argon2id (libsodium WASM) client-side encryption and the File System Access API. Built <strong><a href="https://nerdlume.com" style="color:#2563eb;text-decoration:none;font-weight:600;">nerdlume.com</a></strong> (<strong>&lt;45ms TTFB</strong>), a <strong>16-bit bootable OS kernel</strong>, and an ASL vision system (<strong>&ge;90% accuracy, &lt;50ms latency</strong>).
       </p>
     </section>
 
@@ -324,7 +317,7 @@
       <div class="skills-block">
         <div class="skill-row">
           <span class="skill-label">Programming Languages:</span>
-          <span class="skill-value">Python (Advanced), TypeScript, C++, C, JavaScript, SQL, 16-Bit x86 Assembly, Bash</span>
+          <span class="skill-value">Python (Advanced), TypeScript, C++, C, SQL, 16-Bit x86 Assembly</span>
         </div>
         <div class="skill-row">
           <span class="skill-label">AI, Systems &amp; Verification:</span>
@@ -332,12 +325,32 @@
         </div>
         <div class="skill-row">
           <span class="skill-label">Security, Cloud &amp; Storage:</span>
-          <span class="skill-value">Zero-Knowledge Cryptography, Argon2id (libsodium WASM), IndexedDB, Cloudflare Workers &amp; D1 (SQLite), Cloudflare KV, Supabase, Razorpay</span>
+          <span class="skill-value">Zero-Knowledge Cryptography, Argon2id (libsodium WASM), IndexedDB, Cloudflare Workers &amp; D1 (SQLite), Cloudflare KV, Razorpay</span>
         </div>
         <div class="skill-row">
           <span class="skill-label">Developer Tools &amp; Frontend:</span>
-          <span class="skill-value">File System Access API (FSAA), Monaco Editor, React 19, Next.js 14, Git, GitHub Actions (CI/CD), Linux/Unix, Vitest, Playwright, pytest</span>
+          <span class="skill-value">File System Access API, Monaco Editor, React 19, Next.js 14, FastAPI, Docker, Git, GitHub Actions (CI/CD), Vitest, Playwright</span>
         </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section>
+      <h2 class="section-title">Experience</h2>
+
+      <div class="item-block">
+        <div class="item-header">
+          <div class="item-title-group">
+            <span class="item-title"><a href="https://pradite.com" target="_blank" style="color:#2563eb;text-decoration:none;font-weight:700;">Pradite (pradite.com)</a> | Co-Founder, Software Engineer</span>
+            <span class="item-tech">| TypeScript, React 19, libsodium (WebAssembly), Argon2id, IndexedDB, File System Access API, Monaco Editor</span>
+          </div>
+          <span class="item-meta">2026 – Present</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Co-founded Pradite, an AI code verification engine that flags defects only when confirmed by deterministic test failures or execution traces, eliminating noisy guesswork.</li>
+          <li>Built client-side encryption with Argon2id (libsodium WebAssembly, 64 MB memory, 3 passes) so code and traces sync as encrypted envelopes unreadable by the server.</li>
+          <li>Built a browser-based local-first workspace using File System Access API and Monaco Editor with codebase indexing, diff inspection, and multi-LLM cross-checking, without uploading source code.</li>
+        </ul>
       </div>
     </section>
 
@@ -345,35 +358,19 @@
     <section>
       <h2 class="section-title">Featured Projects</h2>
 
-      <!-- Project 1: Pradite -->
+      <!-- Project 1: NerdLume -->
       <div class="item-block">
         <div class="item-header">
           <div class="item-title-group">
-            <span class="item-title"><a href="https://pradite.com" target="_blank" style="color:#2563eb;text-decoration:none;font-weight:700;">Pradite</a> (https://pradite.com) — Privacy-First AI Code Verification Engine</span>
-            <span class="item-tech">| Argon2id (libsodium WASM), File System Access API, Monaco Editor, IndexedDB, TypeScript, React 19</span>
-          </div>
-          <span class="item-meta">2026 – Present</span>
-        </div>
-        <ul class="bullet-list">
-          <li>Co-founded and engineered the architecture for <strong><a href="https://pradite.com" style="color:#2563eb;text-decoration:none;font-weight:600;">https://pradite.com</a></strong>, a privacy-first verification engine that inspects code generated by AI agents, exclusively flagging defects verified through deterministic test failures and dynamic execution traces to eliminate speculative false alarms.</li>
-          <li>Architected zero-knowledge client-side cryptography: compiled libsodium to WebAssembly for memory-hard Argon2id key derivation (64MB, 3 passes), ensuring project context and verification traces are encrypted in-browser before syncing ciphertext envelopes to cloud persistence ("We hold the lock, you hold the key").</li>
-          <li>Built a local-first analysis environment via the File System Access API (FSAA) and Monaco Editor to mount and verify local repositories directly in-browser with zero source code uploads; engineered client-side codebase indexing, diff inspections, and multi-model consensus verification with 100% test pass rate.</li>
-        </ul>
-      </div>
-
-      <!-- Project 2: NerdLume -->
-      <div class="item-block">
-        <div class="item-header">
-          <div class="item-title-group">
-            <span class="item-title"><a href="https://nerdlume.com" target="_blank" style="color:#2563eb;text-decoration:none;font-weight:700;">NerdLume</a> (https://nerdlume.com) — Edge-Native AI Academic Synthesis Platform</span>
+            <span class="item-title"><a href="https://nerdlume.com" target="_blank" style="color:#2563eb;text-decoration:none;font-weight:700;">NerdLume (nerdlume.com)</a> — Edge-Native AI Academic Synthesis Platform</span>
             <span class="item-tech">| Next.js 14, Cloudflare Workers, D1 (SQLite), KV Cache, Python, Razorpay</span>
           </div>
           <span class="item-meta">2025 – Present</span>
         </div>
         <ul class="bullet-list">
-          <li>Architected and deployed an edge-native AI academic platform on Cloudflare Workers serving active scholars with <strong>&lt;45ms TTFB latency</strong>, automated GitHub Actions CI/CD pipelines, and custom edge domain routing (<a href="https://nerdlume.com" style="color:#2563eb;text-decoration:none;font-weight:600;">https://nerdlume.com</a>).</li>
-          <li>Engineered a parameterized AI synthesis engine eliminating manual prompt formatting: converts raw course syllabi into structured Cornell lecture notes, step-by-step mathematical derivations, runnable code implementations, and laboratory assignments via a multi-agent failover mesh (Gemini, Groq, Mistral).</li>
-          <li>Built active recall systems including 3D Leitner spaced-repetition flashcards, interactive quizzes, and a 45-minute timed examination simulator; integrated Cloudflare D1 (SQLite) with KV edge caching and cryptographically signed Razorpay HMAC-SHA256 payment webhooks.</li>
+          <li>Deployed an edge-native AI study platform on Cloudflare Workers with <strong>&lt;45ms TTFB latency</strong> and automated GitHub Actions CI/CD.</li>
+          <li>Engineered a promptless synthesis pipeline converting syllabi into Cornell notes, mathematical derivations, runnable code, and lab assignments via multi-agent failover (Gemini, Groq, Mistral).</li>
+          <li>Built 3D Leitner flashcards, quizzes, and a 45-minute timed exam simulator, backed by Cloudflare D1 (SQLite), KV caching, and HMAC-SHA256 Razorpay webhooks.</li>
         </ul>
       </div>
 
@@ -387,9 +384,9 @@
           <span class="item-meta">2025 – 2026</span>
         </div>
         <ul class="bullet-list">
-          <li>Engineered a custom bootable operating system from bare metal: 512-byte MBR bootloader, A20 gate control, Mode 13h VGA graphics (320x200, 256 colors), and sub-310ms boot time independent of any host operating system.</li>
-          <li>Implemented preemptive Task Control Blocks (TCBs) driven by PIT 8254 timer interrupts (INT 08h at 100 Hz), custom IVT handlers, and low-power CPU idle halting (HLT).</li>
-          <li>Built device abstractions for keyboard input (INT 16h) and FAT12/16 disk I/O (INT 13h); verified kernel stability through QEMU virtualization and automated serial debugging traces.</li>
+          <li>Built a bare-metal bootable OS with a 512-byte MBR bootloader, A20 gate control, Mode 13h VGA, and sub-310ms boot time.</li>
+          <li>Implemented preemptive Task Control Blocks (TCBs) driven by PIT 8254 timer interrupts (INT 08h at 100 Hz) and custom IVT handlers.</li>
+          <li>Built device abstractions for keyboard input (INT 16h) and FAT12/16 disk I/O (INT 13h); verified stability via QEMU.</li>
         </ul>
       </div>
 
@@ -403,8 +400,8 @@
           <span class="item-meta">2024 – 2025</span>
         </div>
         <ul class="bullet-list">
-          <li>Developed a real-time American Sign Language translator classifying 26 static alphabet signs with <strong>&ge;90% classification accuracy</strong> and <strong>&lt;5% false-positive rate</strong> on live video streams.</li>
-          <li>Engineered a 21-point spatial coordinate, Euclidean distance, and angular feature extraction pipeline; optimized inference throughput to <strong>&lt;50ms latency</strong> at 20+ FPS on consumer hardware.</li>
+          <li>Developed a real-time American Sign Language translator classifying 26 static alphabet signs with <strong>&ge;90% accuracy</strong> and <strong>&lt;5% false-positive rate</strong> on live video.</li>
+          <li>Engineered a 21-point spatial coordinate, Euclidean distance, and angular feature extraction pipeline, achieving <strong>&lt;50ms inference latency</strong> at 20+ FPS on consumer hardware.</li>
         </ul>
       </div>
     </section>
@@ -430,10 +427,10 @@
     <section>
       <h2 class="section-title">Achievements &amp; Competitive Programming</h2>
       <ul class="bullet-list">
-        <li><strong>1st Place Winner — Ideathon 1.0 (Kanpur Institute of Technology):</strong> Led a 4-engineer team to victory among collegiate competitors, architecting and deploying a functional AI prototype within an intensive 24-hour sprint.</li>
-        <li><strong>HackerRank 5-Star Coder:</strong> Earned 5-Star ratings in Python, C++, and C (ranking in the <strong>top 5%</strong> of platform developers globally) and 4-Star rating in SQL.</li>
-        <li><strong>Algorithmic Problem Solving:</strong> Solved <strong>150+ DSA problems</strong> across LeetCode and HackerRank with high runtime efficiency, mastering dynamic programming, graphs, trees, arrays, and recursion.</li>
-        <li><strong>Competitive Hackathons:</strong> Contender at <em>Techkriti '25 Manoeuvre</em> (IIT Kanpur) and <em>Hack with UP</em> (Chandigarh University).</li>
+        <li><strong>1st Place Winner — Ideathon 1.0:</strong> Led a 4-engineer team to build and deploy a working AI prototype in 24 hours.</li>
+        <li><strong>HackerRank 5-Star Coder:</strong> Earned 5-Star ratings in Python, C++, and C (<strong>top ~5%</strong> globally) and a 4-Star rating in SQL.</li>
+        <li><strong>Algorithmic Problem Solving:</strong> Solved <strong>150+ DSA problems</strong> across LeetCode and HackerRank.</li>
+        <li><strong>Competitive Hackathons:</strong> Competed in <em>Techkriti '25 Manoeuvre</em> (IIT Kanpur) and <em>Hack with UP</em>.</li>
       </ul>
     </section>
 
@@ -441,9 +438,8 @@
     <section>
       <h2 class="section-title">Certifications &amp; Training</h2>
       <ul class="bullet-list">
-        <li><strong>Google IT Automation with Python Professional Certificate</strong> — Google / Coursera</li>
+        <li><strong>Google IT Automation with Python Professional Certificate</strong> — Google / Coursera | <strong>Version Control with Git &amp; GitHub</strong> — Google</li>
         <li><strong>Practical Python for AI Coding</strong> — KAIST | <strong>Python Data Structures &amp; Algorithms</strong> — University of Michigan</li>
-        <li><strong>Version Control with Git &amp; GitHub</strong> — Google | <strong>Using Python with the Operating System</strong> — Google / Coursera</li>
       </ul>
     </section>
 

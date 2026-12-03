@@ -40,7 +40,7 @@ export const TechnicalExperienceSection: React.FC = () => {
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
                       <span style={{ fontSize: '12px', color: 'var(--ac)', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                        {isNerdLume ? 'Founder & Lead Cloud Architect' : isPradite ? 'Co-Founder & Lead Security Architect' : 'Geospatial Research Engineer'}
+                        {isNerdLume ? 'Founder & Lead Cloud Architect' : isPradite ? 'Co-Founder, Software Engineer' : 'Geospatial Research Engineer'}
                       </span>
                       {isNerdLume && (
                         <a

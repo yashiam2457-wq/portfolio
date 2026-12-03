@@ -1,106 +1,7 @@
 import { Project } from '../types/portfolio';
 
 export const projectsData: Project[] = [
-{
-    id: "pradite-platform",
-    title: "Pradite: Privacy-First AI Code Verification Tool",
-    codename: "PROJECT PRADITE",
-    version: "1.0.0-Production",
-    category: "Cloud Platforms",
-    tagline: "Privacy-first verification tool that checks code written by AI agents and only flags issues it can prove with actual test failures or execution traces.",
-    headlineSummary: "Co-founded and engineered the systems and security architecture for Pradite (pradite.com), a privacy-first verification tool that checks code written by AI agents and only flags issues it can prove with actual test failures or execution traces. Architected client-side Key Derivation Functions (KDF) using Argon2id compiled via libsodium WebAssembly, establishing zero-knowledge cryptographic authentication where user source code, tests, and credentials never reach external servers. Engineered local repository mounting via File System Access API (FSAA) and encrypted client-side storage using IndexedDB, guaranteeing test execution traces and context caches remain strictly protected at rest in the browser.",
-    domains: ["AI Code Verification", "Zero-Knowledge Security", "WebAssembly Cryptography", "Argon2id", "Execution Traces", "Client-Side Encryption"],
-    techStack: ["Argon2id", "libsodium (WebAssembly)", "File System Access API", "Monaco Editor", "IndexedDB", "React 19", "TypeScript", "Vitest", "Playwright"],
-    status: "Production Stable",
-    period: "June 2026 – Present",
-    liveUrl: "https://pradite.com",
-    runtimeProof: {
-      title: "Client-Side Zero-Knowledge Cryptographic Execution",
-      subtitle: "Live in-browser WebAssembly Argon2id KDF & Encrypted Storage",
-      badge: "Production Live Verified",
-      command: "argon2id_kdf_wasm.deriveKey(salt, password, iterations=3, memory=65536)",
-      runningLogs: [
-        "[WASM_INIT] libsodium WebAssembly cryptographic runtime loaded & locked in browser sandbox",
-        "[KDF_DERIVE] Executing Argon2id memory-hard derivation (m=64MB, t=3 passes, p=4 lanes)",
-        "[MASTER_KEY] Derived 256-bit AES-GCM client root key in 412ms without server roundtrip",
-        "[VAULT_ENCRYPT] Encrypted document payload with authenticated tag (Zero plaintext sent to server)",
-        "[STORAGE] Storing ciphertext envelopes in local IndexedDB isolated browser partition",
-        "[ATTESTATION] Server receives zero-knowledge proof; zero plaintext or secrets ever leave browser"
-      ],
-      terminalHighlights: [
-        { label: "Key Derivation", value: "Argon2id WASM (64MB memory-hard)" },
-        { label: "Privacy Boundary", value: "Zero Server Knowledge" },
-        { label: "Public URL", value: "pradite.com" }
-      ]
-    },
-    metrics: [
-      { label: "Verification Standard", value: "Empirical Proof", detail: "Concrete test failures & execution traces" },
-      { label: "Cryptography", value: "Argon2id + WASM", detail: "libsodium client-side derivation" },
-      { label: "Code Exposure", value: "Zero Server-Side", detail: "FSAA local-first browser mounting" },
-      { label: "Encrypted Storage", value: "IndexedDB at Rest", detail: "Strict browser-level isolation" }
-    ],
-    problemStatement: `Autonomous AI coding agents frequently hallucinate bug fixes, introduce subtle regressions, and trigger noisy false-positive warnings that waste engineering hours. Standard analysis tools also require transmitting proprietary codebases and test suites to third-party cloud servers. Pradite was engineered as a privacy-first verification platform that evaluates agent-generated code with empirical rigor—refusing to flag any defect unless it can be deterministically reproduced with concrete test failures or real execution traces, all while enforcing zero-knowledge client-side privacy.`,
-    architecturalOverview: `Pradite pairs local-first verification with client-side cryptography. When code is evaluated, the File System Access API mounts the local project directly into the browser workspace without remote uploads. Test runners and execution tracers run checks against the codebase, isolating true regressions from speculative style lints. For synchronization and collaborative workflows, the master key is derived inside the browser using libsodium compiled to WebAssembly with Argon2id (64MB memory cost, 3 iterations). Sensitive verification logs and context caches are encrypted client-side before syncing ciphertext envelopes to cloud persistence, ensuring zero server knowledge of proprietary code or test suites.`,
-    subsystems: [
-      {
-        name: "Deterministic Verification & Trace Engine",
-        responsibility: "Executes test suites and collects execution traces to empirically prove regressions in AI-generated code before surfacing alerts.",
-        evidence: "src/lib/ (trace verification & runner)",
-        status: "verified"
-      },
-      {
-        name: "Client-Side Argon2id WASM Engine",
-        responsibility: "Executes memory-hard key derivation inside the browser sandbox, rendering brute-force attacks infeasible.",
-        evidence: "src/lib/ (libsodium Argon2id WASM KDF)",
-        status: "verified"
-      },
-      {
-        name: "FSAA Local Repository Bridge",
-        responsibility: "Mounts and inspects local repositories directly in-browser without server uploads or container cloning.",
-        evidence: "src/lib/fsaa/ (File System Access API)",
-        status: "verified"
-      },
-      {
-        name: "Encrypted IndexedDB Storage Partition",
-        responsibility: "Stores ciphertext envelopes locally at rest, ensuring verification traces remain inaccessible to external scripts.",
-        evidence: "src/contexts/ (encrypted IndexedDB isolation)",
-        status: "verified"
-      }
-    ],
-    techDecisions: [
-      {
-        choice: "Argon2id WASM over PBKDF2 / SHA256",
-        rationale: "Argon2id is resistant to GPU-accelerated and ASIC cracking attacks due to its strict memory-hardness, providing institutional-grade key derivation directly in the browser.",
-        alternativeConsidered: "Standard PBKDF2 (vulnerable to high-throughput GPU brute-force attacks)"
-      },
-      {
-        choice: "Local IndexedDB over LocalStorage",
-        rationale: "IndexedDB supports asynchronous binary blob storage, transactional integrity, and significantly larger storage quotas without blocking UI execution.",
-        alternativeConsidered: "Browser LocalStorage (synchronous, limited to 5MB, and stores plain strings)"
-      }
-    ],
-    challenges: [
-      {
-        challenge: "WebAssembly Memory Allocation in Resource-Constrained Mobile Browsers",
-        solution: "Tuned Argon2id execution parameters dynamically based on navigator.deviceMemory, ensuring instantaneous key derivation without UI freezes.",
-        measuredOutcome: "Sub-500ms key derivation latency across desktop and mobile devices without memory exhaustion crashes."
-      }
-    ],
-    validationDetails: {
-      method: "Playwright & Vitest End-to-End Cryptographic Test Suites",
-      command: "npm run test:sanity",
-      evidence: "Verified zero-knowledge guarantees via automated cryptographic suites and live deployment at pradite.com.",
-      unitTestPassRate: "100% Passing"
-    },
-    limitations: [
-      "User password loss requires local recovery phrase; server has no capability to reset master keys due to zero-knowledge architecture."
-    ],
-    nextMilestones: [
-      "Hardware security key (WebAuthn / YubiKey) physical signing integration.",
-      "Encrypted peer-to-peer workspace synchronization via WebRTC data channels."
-    ]
-  },
-{
+  {
     id: "nerdlume-platform",
     title: "NerdLume: Edge-Native AI Academic Synthesis Platform",
     codename: "PROJECT NERDLUME",
@@ -113,7 +14,6 @@ export const projectsData: Project[] = [
     status: "Production Stable",
     period: "2026 – Present",
     liveUrl: "https://nerdlume.com",
-    githubUrl: "https://github.com/yashiam2457-wq/NerdLume",
     runtimeProof: {
       title: "Cloudflare Edge Worker & Multi-Agent Inference Trace",
       subtitle: "Production Edge Request Intercept & Pedagogical Synthesis Pipeline",
@@ -202,7 +102,7 @@ export const projectsData: Project[] = [
       "Collaborative peer study rooms with WebRTC audio and synchronized flashcard flipping."
     ]
   },
-{
+  {
     id: "vai-os",
     title: "V.A.N.I. OS: Virtual Assistant Natural Intelligence",
     codename: "PROJECT VAI KERNEL",
@@ -313,7 +213,7 @@ export const projectsData: Project[] = [
       "FAT12 floppy and FAT16 hard disk filesystem driver implementation."
     ]
   },
-{
+  {
     id: "graph-rag",
     title: "Enterprise GraphRAG: Offline Document Intelligence Platform",
     codename: "PROJECT GRAPHRAG",
@@ -420,7 +320,7 @@ export const projectsData: Project[] = [
       "WebAssembly-based local embedding encoder directly in the browser."
     ]
   },
-{
+  {
     id: "hand-sign-cv",
     title: "Real-Time ASL Hand Sign Recognition & Kinematics",
     codename: "PROJECT ASL TRANSLATOR",
@@ -523,7 +423,7 @@ export const projectsData: Project[] = [
       "Export to ONNX runtime for sub-15ms edge device deployment."
     ]
   },
-{
+  {
     id: "stock-ai",
     title: "Stock AI Terminal: Quantitative Forecasting & Consensus",
     codename: "PROJECT STOCK AI",
@@ -630,7 +530,7 @@ export const projectsData: Project[] = [
       "WebSocket streaming real-time order book Level 2 tick integration."
     ]
   },
-{
+  {
     id: "vector-dataset-maker",
     title: "Vector Dataset Maker & Feature Extractor",
     codename: "PROJECT DATASET MAKER",
